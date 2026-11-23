@@ -68,7 +68,28 @@ como") ficam aqui, à direita das demais.
 
 A lista do outro recurso **filtrada por este registro** (`?<pai>_id=<id>`), desenhada com
 a mesma tabela das listas, paginada, com o texto de vazio próprio ("Nenhum usuário nesta
-unidade."). Clicar numa linha abre **o modal daquele registro** (por cima, com volta).
+unidade.").
+
+**A linha abre no próprio lugar.** Clicar na linha (ou na seta ⌄ no fim dela) expande o
+registro logo abaixo, dentro da aba; clicar de novo recolhe; só uma linha aberta por vez.
+A pessoa vê e gerencia o relacionado **sem sair do registro em que está** — a ideia é fazer
+quase toda a gestão a partir da tela principal (ex.: Pacientes) e só ir às outras telas
+quando quiser ver aquele assunto de forma direcionada.
+
+- **O que aparece expandido**: por padrão, as colunas da aba e depois **todos os outros
+  campos** que a linha traz, com rótulo em português e o vocabulário visual de sempre
+  (estado em badge, vínculo pelo nome, data formatada; identificador cru nunca). Assuntos com
+  gestão própria ganham um detalhe sob medida, registrado **pela chave da relação** e usado em
+  todo lugar onde ela aparece (ex.: credenciamento: documentos enviados/faltando, cada um
+  abrindo, e "Enviar para análise"; carteirinha: a linha da validade e "Marcar como impressa").
+- **Ações no expandido**: as do dia a dia daquele registro, com a mesma permissão e a mesma
+  confirmação da tela própria, e recarregando a aba depois. Decisões pesadas (aprovar,
+  reprovar, exportar em lote) ficam na tela própria.
+- **Ir ao registro**: cada linha tem o botão **"Abrir em <tela>"** ("Abrir no Credenciamento",
+  "Abrir em Usuários"), que leva ao modal daquele registro na tela dele (`?ver=<id>`). No
+  celular o botão fica só com o ícone.
+- Uma relação pode recusar o expandido (`expand: null`) e voltar ao comportamento antigo
+  (a linha leva direto ao registro) — só quando a linha não tem nada além das colunas.
 
 Pode ter, por permissão: "Vincular …" (abre a busca e liga um existente), "Novo …" (cria já
 ligado a este) e "Desvincular" na linha (com confirmação).
@@ -130,8 +151,9 @@ unidade). Mostra esqueleto enquanto carrega e some se o nível não tem permiss�
 
 ## 7. Link para um registro
 
-Qualquer menção a um registro em qualquer tela (chip numa lista, linha de uma aba, item da
-auditoria) leva ao **modal** dele, não a uma página.
+Qualquer menção a um registro em qualquer tela (chip numa lista, botão "Abrir em …" de uma
+linha de aba, item da auditoria) leva ao **modal** dele, não a uma página. A linha da aba em
+si abre no lugar (seção 4).
 
 Registro com conteúdo grande demais para um modal (um prontuário, um editor) tem a página
 própria; mesmo assim, o primeiro passo é o modal, com o primário "Abrir … completo".
@@ -140,7 +162,8 @@ própria; mesmo assim, o primeiro passo é o modal, com o primário "Abrir … c
 
 A caixa ocupa a tela com margem de 8px; a ficha empilha (botões descem para uma linha
 própria, em largura total); todo campo ocupa a linha inteira; as abas quebram em mais de
-uma linha; a tabela das abas vira cartões.
+uma linha; a tabela das abas vira cartões, e o registro expandido ocupa a largura do cartão,
+com um campo por linha.
 
 ## 9. Armadilhas
 

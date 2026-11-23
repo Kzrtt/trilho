@@ -36,14 +36,16 @@ Linha ⟩ ──► MODAL DE DETALHE
             abas: Dados | Relação A (12) | Relação B (3) | Atividade
             corpo: seções de leitura, todos os campos
                 └─ Editar ──► formulário (cartões por grupo) ──► salva e volta ao modal
-                └─ linha de uma aba ──► modal do registro relacionado
+                └─ linha de uma aba ──► abre ali mesmo (detalhe + ações), sem sair
+                        └─ "Abrir em <tela>" ──► modal do registro na tela própria
 ```
 
 1. A pessoa abre uma área pelo menu e cai na **lista**.
 2. Busca, filtra, ordena, pagina. Tudo isso vai para a URL.
 3. Clica na linha: abre o **modal** com resumo, ações e **todos** os dados.
-4. Do modal ela edita, arquiva, executa as ações do registro ou visita um registro
-   relacionado por uma aba.
+4. Do modal ela edita, arquiva e executa as ações do registro. Nas abas, a linha de um
+   registro relacionado **abre ali mesmo**, com os dados e as ações dele; só vai à outra tela
+   quando quer, pelo botão "Abrir em …".
 5. Fechou o modal: está na mesma página da lista, com a linha marcada como "última vista".
 
 ## O que cada papel de coisa faz

@@ -29,7 +29,8 @@ teste, e não dentro da tela.
 | `AdmDetailModal` | a caixa: ficha, ações, abas, corpo | 04 |
 | `AdmDetailSection` / `AdmDetailField` / `AdmValue` | seção de leitura e campo desenhado pelo vocabulário | 04 |
 | `AdmTabs` | abas que quebram de linha | 04 |
-| `AdmRelatedTable` | aba de relação: lista filtrada pelo registro aberto | 04 |
+| `AdmRelatedTable` | aba de relação: lista filtrada pelo registro aberto; a linha expande no lugar | 04 |
+| `AdmRelatedInline` | o expandido padrão de uma linha de aba (colunas + todos os campos); assuntos com gestão própria registram o seu pela chave da relação | 04 |
 | `AdmChildTable` | aba de lista-filha, editada no lugar | 04 |
 | `AdmDataActions` | Editar dados · Excluir · Restaurar (Admin) | 09 |
 | `AdmImpersonateButton` | "Entrar como" | 09 |

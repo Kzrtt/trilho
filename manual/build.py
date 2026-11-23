@@ -210,11 +210,12 @@ add(f'''<section class="page-flow">
 add(f'''<section class="page-flow">
 {chapter('2.4', 'Relação vira aba', 'Dá para andar pelo sistema inteiro sem sair do lugar.', 'link')}
 {row(shot('fb-inst-unidade-usuar', 'Unidade › aba Usuários: a lista de usuários, filtrada por esta unidade.', 'half'),
-     shot('fb-inst-paciente-modal-crede', 'Paciente › aba Credenciamentos. A linha abre o modal daquele registro.', 'half'))}
+     shot('fb-inst-paciente-modal-crede', 'Paciente › aba Credenciamentos. A linha abre ali mesmo, com os documentos e as ações; "Abrir no Credenciamento" leva ao registro na tela dele.', 'half'))}
 {p('Para cada tabela que aponta para o registro aberto, o modal ganha uma aba. A aba é a lista normal daquele outro recurso, com o filtro pelo registro aberto, a mesma tabela, a mesma paginação e a permissão daquela lista. Quem não pode ver a lista não vê a aba.')}
+{p('A linha da aba <b>abre no próprio lugar</b>: o registro relacionado se expande logo abaixo, com todos os campos e as ações do dia a dia (enviar para análise, marcar como impressa, ver um documento). Assim quase toda a gestão acontece a partir da tela principal, sem trocar de tela. Para ver o assunto de forma direcionada, cada linha tem o botão <b>Abrir em …</b>, que leva ao modal do registro na tela dele.')}
 {row(shot('fb-adm-condicoes-nive', 'Lista-filha: os níveis só existem dentro da condição e são editados no próprio lugar.', 'half'),
      shot('up-destinos-detalhe', 'No Urban Pass, a ação curta abre um diálogo de formulário sobre a tela.', 'half'))}
-{note('Qualquer menção a um registro, em qualquer tela (uma etiqueta numa lista, a linha de uma aba, um item da auditoria), leva ao <b>modal</b> dele, e não a uma página.', 'info', 'Regra de link.')}
+{note('Qualquer menção a um registro, em qualquer tela (uma etiqueta numa lista, o botão Abrir em … de uma linha de aba, um item da auditoria), leva ao <b>modal</b> dele, e não a uma página. A linha da aba em si abre no lugar.', 'info', 'Regra de link.')}
 </section>''')
 add(f'''<section class="page-flow">
 {chapter('2.5', 'O modal mostra tudo', 'Todas as colunas da tabela aparecem no detalhe, cada uma na seção do seu assunto.', 'list-checks')}
@@ -499,7 +500,7 @@ add(f'''<section class="page-flow">
 LAWS = [
     ('Lista → modal → edição', 'Clicar numa linha abre o modal de detalhe. Sem edição na tabela, sem página só para ver.'),
     ('O modal mostra tudo', 'Todas as colunas, em seções por tema. Proibido bloco genérico para o que sobrou.'),
-    ('Relação vira aba', 'Uma aba para cada tipo de registro ligado; a linha abre o modal dele.'),
+    ('Relação vira aba', 'Uma aba para cada tipo de registro ligado; a linha abre no lugar, e Abrir em … leva ao modal dele.'),
     ('Tudo se edita', 'Menos chave, datas de controle e segredos. O nível mais alto edita e vê tudo.'),
     ('Nunca ID cru', 'No lugar do identificador, um nome útil. Sem nome: "Registro sem nome".'),
     ('Vocabulário fixo é selo; coisa é etiqueta', 'A mesma palavra em toda tela, vinda de um mapa central.'),

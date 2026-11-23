@@ -17,7 +17,8 @@ relato final diz o que foi conferido.
 - [ ] Linha e seta abrem; `?ver=` na URL; recarregar abre o mesmo registro.
 - [ ] **Todas** as colunas da tabela aparecem (banco → API → modal), em seções por tema.
 - [ ] Nenhuma seção genérica; seção "Registro" com as datas de controle.
-- [ ] Uma aba para cada tabela relacionada; a linha da aba abre o modal do relacionado.
+- [ ] Uma aba para cada tabela relacionada; a linha da aba **expande no lugar** (todos os
+  campos, sem id cru, ações do dia a dia) e o botão "Abrir em …" leva ao modal do relacionado.
 - [ ] Editar leva ao formulário com **todas** as colunas editáveis.
 - [ ] Esc, X e fundo fecham; o foco volta; a página destrava a rolagem.
 - [ ] Largura ≤ 1320px em 1440 **e** em 1920.
