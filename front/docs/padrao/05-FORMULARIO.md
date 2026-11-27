@@ -82,6 +82,22 @@ desabilitado fundo `neutro-100`.
   Erro sem campo vira alerta no topo do formulário.
 - **Estado de erro é só na borda** (1,5px `erro-500`), rótulo em `erro-700`, mensagem com
   ícone embaixo. Nunca fundo colorido no campo.
+- **Todo erro de validação leva a pessoa ao campo** (regra do Kurt, vale para todos os
+  formulários, inclusive os públicos e os da paciente):
+  1. o campo errado fica **vermelho** (borda + rótulo) e **com a mensagem do que está errado**
+     embaixo, em português claro ("Informe o CPF.", "CPF inválido."). Nunca só vermelho, nunca
+     só um diálogo que some, nunca só um aviso genérico no topo;
+  2. o **foco vai para o primeiro campo inválido** (na ordem da tela), com rolagem até ele no
+     meio da tela. Se ele está numa aba ou numa etapa que não está à vista, a tela vai para ela
+     antes de focar;
+  3. isso vale para a validação do front **e** para o 422 do servidor: a chave do `errors` é
+     mapeada para o controle, a mensagem cai embaixo dele e o foco vai para lá. Só o que não tem
+     campo vira alerta no topo do formulário;
+  4. campos próprios (select com busca, grupo de opções, telefone, data, upload, linha de um
+     campo de linhas) seguem a mesma regra: `aria-invalid="true"`, mensagem ligada por
+     `aria-describedby` e um elemento focável;
+  5. **uma peça só faz isso** ("focar o primeiro inválido" + "aplicar os erros do servidor"),
+     chamada por todo envio; nada de cada tela reinventar.
 - Ao editar, envia-se **só o que mudou** (`PATCH` parcial). Nada mudou: o botão Salvar
   fica desabilitado.
 - Enquanto envia: Salvar mostra "Salvando…" e trava; duplo clique não cria dois.
@@ -118,3 +134,7 @@ Rótulo comprido em coluna estreita quebra e desalinha: escolha larguras em que 
 - Nada de `input { width: 100% }` global; a largura vem da coluna da grade.
 - Mensagem de erro precisa de respiro reservado embaixo do campo, senão a tela "pula".
 - Não usar validação nativa do navegador (`required`, `pattern`) junto com a própria.
+- Erro que só marca o campo e deixa o foco no botão: a pessoa não acha o que está errado
+  (sobretudo no celular, com o campo fora da tela). Sempre foco + rolagem + mensagem.
+- Foco automático só no **envio** (clique em Salvar/Continuar ou resposta do servidor); nunca
+  ao sair de um campo, senão o foco "puxa" a pessoa de volta enquanto ela preenche o próximo.

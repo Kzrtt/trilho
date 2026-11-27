@@ -35,6 +35,9 @@ Para cada tela tocada, em **1440×900** e **390×844**: a lista; o modal aberto 
 o formulário; os estados de vazio e de erro quando mudaram. Monte lado a lado e **olhe**:
 alinhamento, badges encostados, texto cortado, modal largo demais (meça em 1440 e 1920),
 primário duplicado, cor fora de lugar.
+Formulário: envie **vazio** e **com um erro do servidor** e confira, nos dois tamanhos, que o
+campo fica vermelho com a mensagem embaixo e que `document.activeElement` é o primeiro campo
+errado, já rolado para a tela (outra aba/etapa: a tela foi até ela).
 
 ## 4. Varreduras (todas as rotas, primeiro registro, cada aba)
 

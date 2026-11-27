@@ -26,8 +26,10 @@ relato final diz o que foi conferido.
 ### Formulário
 - [ ] Grupos com os mesmos nomes das seções do detalhe; linhas somam 12.
 - [ ] Obrigatório em negrito; vínculo por busca; conjunto fechado em select.
-- [ ] Enviar vazio: erro embaixo de cada campo; corrigir: some.
-- [ ] 422 do servidor cai no campo certo; salvar envia só o que mudou.
+- [ ] Enviar vazio: erro embaixo de cada campo, campo vermelho; corrigir: some.
+- [ ] Enviar com erro: o foco cai no primeiro campo inválido (`document.activeElement`),
+      rolado para a tela, inclusive no celular e em outra aba/etapa.
+- [ ] 422 do servidor cai no campo certo, com foco nele; salvar envia só o que mudou.
 - [ ] Sair com alteração pergunta.
 
 ### Vocabulário

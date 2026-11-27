@@ -52,7 +52,7 @@ use `/nova-tela`.
 
 ## Fase 3 — Teste e conferência
 
-1. Teste do cadastro: lista, abre o modal, mostra os campos, cria, edita (envia só o que mudou), 422 cai no campo, arquiva com o aviso.
+1. Teste do cadastro: lista, abre o modal, mostra os campos, cria, edita (envia só o que mudou), 422 cai no campo (vermelho, com a mensagem e com o foco nele; enviar vazio foca o primeiro campo errado), arquiva com o aviso.
 2. Verificação de tipos `&&` testes `&&` build de produção.
 3. Capturas 1440 e 390: lista, modal (cada aba), formulário. **Olhe.**
 4. Varredura de ID e de texto cru nesta tela (`docs/padrao/15-VERIFICACAO.md`).

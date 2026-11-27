@@ -78,8 +78,9 @@ Cada lei tem o motivo. Quando duas parecerem colidir, vale a de número menor.
 14. **Integrar ao que existe.** Dado novo entra na tela, na seção e no modal que já
     tratam do assunto. Nunca uma área paralela ("Dados", "Extras", "Avançado").
 15. **Mensagem pelo serviço de feedback.** Confirmação, sucesso e erro usam o serviço
-    próprio; `alert`/`confirm` do navegador não. Erro de validação (422) aparece embaixo
-    do campo.
+    próprio; `alert`/`confirm` do navegador não. Erro de validação (do front ou 422)
+    deixa o campo **vermelho com a mensagem embaixo** e **leva o foco ao primeiro campo
+    inválido** (rolando até ele e abrindo a aba/etapa dele). Ver `05-FORMULARIO.md` §5.
 16. **No celular só rola na vertical.** Tabela vira cartões, abas quebram de linha, menu
     vira gaveta pela esquerda. Rolagem lateral é defeito.
 17. **Foco visível, teclado, leitor de tela.** Modal com foco preso, Esc e retorno do

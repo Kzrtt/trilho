@@ -42,7 +42,7 @@ aparecerá de novo.
 
 | Origem | Onde aparece |
 | --- | --- |
-| validação do campo (422 com `errors`) | embaixo do campo |
+| validação do campo (do front ou 422 com `errors`) | embaixo do campo, campo vermelho, **foco no primeiro inválido** |
 | regra de negócio sem campo (422/409) | alerta de erro no topo do formulário ou do diálogo, com a mensagem do servidor |
 | sem permissão (403) | aviso: "Você não tem permissão para isto." |
 | não encontrado (404) | no modal: "Este registro não existe mais." + fechar |

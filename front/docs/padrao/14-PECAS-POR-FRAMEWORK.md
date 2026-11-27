@@ -56,6 +56,7 @@ teste, e não dentro da tela.
 | `ModalTabs` | aba ativa ↔ `?aba=`; volta a "dados" ao trocar de registro |
 | `defineResource` + registro | o motor de cadastros (08) |
 | `AdmForm` | monta o formulário da configuração; corpo só com o que mudou; 422 → campo |
+| `focusFirstInvalid` / `applyServerErrors` | uma peça só: põe os erros do 422 nos controles e leva o foco (com rolagem, aba e etapa) ao primeiro inválido; todo envio chama |
 | `unsavedChangesGuard` | pergunta ao sair com alteração |
 | `detailLook` / `lookFor` | decide badge/chip/data/citação pelo rótulo (06) |
 | `badge-maps`, `*-status` | os mapas centrais de vocabulário |

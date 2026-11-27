@@ -237,7 +237,7 @@ add(f'''<section class="page-flow">
     ['uma senha', 'nunca se mostra nem se edita. A ação é "Redefinir senha".'],
 ])}
 {row(shot('fb-adm-dados-editar', 'Admin › Editar dados: um campo tipado para cada coluna editável do registro, com os vínculos escolhidos por busca.', 'half'),
-     f'<div>{h3("O que acontece ao salvar")}{bullets(["Vai para o servidor <b>só o que mudou</b>.", "O erro de validação aparece embaixo do campo, com a mensagem do servidor.", "Sair com alteração não salva pergunta antes.", "A mudança fica na auditoria, com antes e depois."])}</div>')}
+     f'<div>{h3("O que acontece ao salvar")}{bullets(["Vai para o servidor <b>só o que mudou</b>.", "O erro de validação deixa o campo vermelho, com a mensagem embaixo, e leva o foco ao primeiro campo errado.", "Sair com alteração não salva pergunta antes.", "A mudança fica na auditoria, com antes e depois."])}</div>')}
 </section>''')
 add(f'''<section class="page-flow">
 {chapter('2.7', 'O vocabulário visual', 'A mesma informação tem a mesma cara em toda tela.', 'tags')}
