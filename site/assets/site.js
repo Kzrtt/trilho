@@ -73,14 +73,23 @@
   function montarTrem(versao) {
     const t = $('#trem');
     t.innerHTML = MODELOS.slice().reverse().map(vagao).join('') + locomotiva(versao);
-    const ajustar = () => {
-      const w = t.scrollWidth;
-      t.style.setProperty('--w', w + 'px');
-      t.style.setProperty('--dur', Math.round((innerWidth + w) / 95) + 's'); // ~95 px/s: dá para ler cada vagão
-      t.style.animationDelay = `-${Math.round(((w + innerWidth * 0.55) / 95) * 10) / 10}s`; // a página abre com o trem já na tela
+    t.style.animation = 'none';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t.style.transform = 'translate3d(24px,0,0)'; return; }
+    const VEL = innerWidth < 620 ? 60 : 80;          // px/s: devagar o bastante para ler cada vagão
+    let w = t.scrollWidth, x = innerWidth * 0.55 - w, v = VEL, alvo = VEL, ant = performance.now();
+    addEventListener('resize', () => { w = t.scrollWidth; });
+    const pista = t.closest('.linha-ferrea');
+    pista.addEventListener('mouseenter', () => { alvo = 0; });
+    pista.addEventListener('mouseleave', () => { alvo = VEL; });
+    const passo = (agora) => {
+      const dt = Math.min(0.05, (agora - ant) / 1000); ant = agora;
+      v += (alvo - v) * Math.min(1, dt * 2.2);       // acelera e freia como trem, sem tranco
+      x += v * dt;
+      if (x > innerWidth) x = -w;
+      t.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      requestAnimationFrame(passo);
     };
-    ajustar();
-    addEventListener('resize', ajustar);
+    requestAnimationFrame(passo);
   }
 
   // ---------------- dinâmicas ----------------
@@ -176,21 +185,43 @@
     if (reduz) surgir.forEach((e) => e.classList.add('visto')); else [...surgir, ...document.querySelectorAll('.cap')].forEach((e) => io.observe(e));
     const rolar = () => {
       const h = document.documentElement, vh = innerHeight;
-      barra.style.setProperty('--p', Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - vh)));
       // estações: o trem para na última que passou de 75% da tela
       let ult = -1; passos.forEach((li, k) => { if (li.getBoundingClientRect().top < vh * .75) ult = k; });
       passos.forEach((li, k) => li.classList.toggle('chegou', k <= ult));
-      if (ult >= 0 && passos[ult]) tp.style.transform = `translateX(${passos[ult].offsetLeft}px)`;
-      else tp.style.transform = 'translateX(0)';
+      alvoPassos = ult >= 0 && passos[ult] ? passos[ult].offsetLeft : 0;
       // linha do tempo
       const r = lt.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (vh * .55 - r.top) / Math.max(1, r.height - 60)));
-      tv.style.transform = `translateY(${p * (r.height - 58)}px)`;
+      alvoTempo = p * (r.height - 58);
+      alvoBarra = Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - vh));
+      if (!rodando) { rodando = true; ant = performance.now(); requestAnimationFrame(suaviza); }
+    };
+    // cada trem persegue o seu alvo com uma mola amortecida: chega devagar e para sem tranco
+    let alvoPassos = 0, alvoTempo = 0, alvoBarra = 0, xP = 0, yT = 0, pB = 0, rodando = false, ant = performance.now();
+    const suaviza = (agora) => {
+      const k = 1 - Math.exp(-Math.min(50, Math.max(0, agora - ant)) / 1000 * (reduz ? 60 : 4.5)); ant = agora;
+      xP += (alvoPassos - xP) * k; yT += (alvoTempo - yT) * k; pB += (alvoBarra - pB) * Math.min(1, k * 1.6);
+      tp.style.transform = `translate3d(${xP.toFixed(2)}px,0,0)`;
+      tv.style.transform = `translate3d(0,${yT.toFixed(2)}px,0)`;
+      barra.style.setProperty('--p', pB.toFixed(4));
+      if (Math.abs(alvoPassos - xP) + Math.abs(alvoTempo - yT) + Math.abs(alvoBarra - pB) * 1000 > .3) requestAnimationFrame(suaviza);
+      else rodando = false;
     };
     addEventListener('scroll', rolar, { passive: true }); addEventListener('resize', rolar); rolar();
   }
 
+  function voltarAoTopo() {
+    const b = document.createElement('button');
+    b.className = 'ao-topo'; b.type = 'button'; b.setAttribute('aria-label', 'Voltar ao topo'); b.title = 'Voltar ao topo';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
+    document.body.appendChild(b);
+    b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    const ver = () => b.classList.toggle('on', scrollY > innerHeight * 0.8);
+    addEventListener('scroll', ver, { passive: true }); ver();
+  }
+
   async function iniciar() {
+    voltarAoTopo();
     icones();
     montarDin();
     let versao = 'v1.2.0';
