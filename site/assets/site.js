@@ -1,221 +1,160 @@
-/* Trilho · landing: hero animado, dinâmicas, leis, versões. Dados em data/kit.json e data/versoes.json. */
+/* Trilho · landing: o trem da capa, o kit, as dinâmicas e as versões (dados em data/kit.json e data/versoes.json). */
 (() => {
   'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
+  const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const GH = 'https://github.com/Kzrtt/trilho';
-  const doc = (f) => `${GH}/blob/main/${f.includes('/') ? f : 'front/docs/padrao/' + f}`;
-  const SVG = 'http://www.w3.org/2000/svg';
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const docUrl = (f) => `${GH}/blob/main/${f.includes('/') ? f : 'front/docs/padrao/' + f}`;
 
-  // ---------------- hero: o trem ----------------
+  // ícones (traço do Lucide)
+  const I = {
+    'train-track': '<path d="M2 17 17 2"/><path d="m2 14 8 8"/><path d="m5 11 8 8"/><path d="m8 8 8 8"/><path d="m11 5 8 8"/><path d="m14 2 8 8"/><path d="M7 22 22 7"/>',
+    github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+    server: '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>',
+    'app-window': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/>',
+    'message-square-text': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    'folder-tree': '<path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/>',
+    'layout-panel-left': '<rect width="7" height="18" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/>',
+    'git-commit': '<circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/>',
+    'panel-left': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+    list: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+    'chevrons-up-down': '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+    map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+    tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/>',
+    'eye-off': '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    activity: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+    'text-cursor-input': '<path d="M5 4h1a3 3 0 0 1 3 3 3 3 0 0 1 3-3h1"/><path d="M13 20h-1a3 3 0 0 1-3-3 3 3 0 0 1-3 3H5"/><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7"/><path d="M9 7v10"/>',
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+    smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ''}</svg>`;
+  const icones = (root = document) => root.querySelectorAll('[data-ic]').forEach((el) => { el.innerHTML = svg(el.dataset.ic); });
+
+  // ---------------- o trem ----------------
+  // Desenho plano, no traço do manual: carroceria charcoal com contorno de areia; só o logo de cada modelo tem cor.
+  const ESC = innerWidth < 620 ? .68 : 1;
+  const SAND = '#d8cbb3', CORPO = '#2f2e2b', FUNDO = '#1e1e1c';
   const MODELOS = [
-    ['Claude', (c) => `<circle cx="${c}" cy="292" r="21" fill="#f4efe5"/>${[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((a) => `<rect x="${c - 2.2}" y="275" width="4.4" height="34" rx="2.2" fill="#d97757" transform="rotate(${a} ${c} 292)"/>`).join('')}`],
-    ['GPT', (c) => `<circle cx="${c}" cy="292" r="21" fill="#10a37f"/>${[0, 60, 120].map((a) => `<ellipse cx="${c}" cy="292" rx="13" ry="6" fill="none" stroke="#fff" stroke-width="2.6" transform="rotate(${a} ${c} 292)"/>`).join('')}`],
-    ['Gemini', (c) => `<circle cx="${c}" cy="292" r="21" fill="#f4efe5"/><path d="M${c} 274 C${c + 2} 286 ${c + 6} 290 ${c + 18} 292 C${c + 6} 294 ${c + 2} 298 ${c} 310 C${c - 2} 298 ${c - 6} 294 ${c - 18} 292 C${c - 6} 290 ${c - 2} 286 ${c} 274Z" fill="url(#gGemini)"/>`],
-    ['Llama', (c) => `<circle cx="${c}" cy="292" r="21" fill="#f4efe5"/><path d="M${c - 14} 292 c0-7 5-10 9-10 c7 0 10 20 18 20 c5 0 8-4 8-10 c0-6-3-10-8-10 c-8 0-11 20-18 20 c-4 0-9-3-9-10z" fill="none" stroke="#0866ff" stroke-width="3.4" stroke-linejoin="round"/>`],
-    ['Mistral', (c) => `<circle cx="${c}" cy="292" r="21" fill="#1e1e1c"/>${[[0, 0, '#ffd800'], [3, 0, '#ffd800'], [0, 1, '#ffaf00'], [1, 1, '#ffaf00'], [2, 1, '#ffaf00'], [3, 1, '#ffaf00'], [0, 2, '#ff8205'], [2, 2, '#ff8205'], [3, 2, '#ff8205'], [0, 3, '#fa500f'], [3, 3, '#fa500f']].map(([x, y, f]) => `<rect x="${c - 12 + x * 6}" y="${280 + y * 6}" width="6" height="6" fill="${f}"/>`).join('')}`],
-    ['DeepSeek', (c) => `<circle cx="${c}" cy="292" r="21" fill="#4d6bfe"/><path d="M${c - 13} 293 q6 -12 18 -6 q5 3 9 -2 q-1 9 -8 11 q4 3 1 6 q-4 -4 -8 -3 q-9 2 -12 -6z" fill="#fff"/><circle cx="${c + 3}" cy="292" r="1.6" fill="#4d6bfe"/>`],
-    ['Qwen', (c) => `<circle cx="${c}" cy="292" r="21" fill="#615ced"/><path d="M${c} 277 l13 7.5 v15 l-13 7.5 l-13 -7.5 v-15z" fill="none" stroke="#fff" stroke-width="3"/><path d="M${c} 285 l6 3.5 v7 l-6 3.5 l-6 -3.5 v-7z" fill="#fff"/>`],
+    ['Claude', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/>${[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((a) => `<rect x="${c - 1.8}" y="${y - 13}" width="3.6" height="26" rx="1.8" fill="#d97757" transform="rotate(${a} ${c} ${y})"/>`).join('')}`],
+    ['GPT', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/>${[0, 60, 120].map((a) => `<ellipse cx="${c}" cy="${y}" rx="10.5" ry="4.8" fill="none" stroke="#111" stroke-width="2.2" transform="rotate(${a} ${c} ${y})"/>`).join('')}`],
+    ['Gemini', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/><path d="M${c} ${y - 13} C${c + 1.5} ${y - 4} ${c + 4} ${y - 1.5} ${c + 13} ${y} C${c + 4} ${y + 1.5} ${c + 1.5} ${y + 4} ${c} ${y + 13} C${c - 1.5} ${y + 4} ${c - 4} ${y + 1.5} ${c - 13} ${y} C${c - 4} ${y - 1.5} ${c - 1.5} ${y - 4} ${c} ${y - 13}Z" fill="#4a7fe0"/>`],
+    ['Llama', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/><path d="M${c - 11} ${y} c0-5 4-8 7-8 c5 0 8 16 14 16 c4 0 6-3 6-8 c0-5-2-8-6-8 c-6 0-9 16-14 16 c-3 0-7-3-7-8z" fill="none" stroke="#0866ff" stroke-width="2.6" stroke-linejoin="round" transform="translate(-2 0) scale(1)"/>`],
+    ['Mistral', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/>${[[0, 0, '#ffd800'], [3, 0, '#ffd800'], [0, 1, '#ffaf00'], [1, 1, '#ffaf00'], [2, 1, '#ffaf00'], [3, 1, '#ffaf00'], [0, 2, '#ff8205'], [2, 2, '#ff8205'], [3, 2, '#ff8205'], [0, 3, '#fa500f'], [3, 3, '#fa500f']].map(([x, j, f]) => `<rect x="${c - 10 + x * 5}" y="${y - 10 + j * 5}" width="5" height="5" fill="${f}"/>`).join('')}`],
+    ['DeepSeek', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#4d6bfe"/><path d="M${c - 10} ${y + 1} q5 -10 14 -5 q4 2 7 -2 q-1 7 -6 9 q3 2 1 5 q-3 -3 -6 -2 q-7 2 -10 -5z" fill="#fff"/>`],
+    ['Qwen', (c, y) => `<circle cx="${c}" cy="${y}" r="17" fill="#f4efe5"/><path d="M${c} ${y - 11} l10 5.8 v11.4 l-10 5.8 l-10 -5.8 v-11.4z" fill="none" stroke="#615ced" stroke-width="2.4"/><path d="M${c} ${y - 5} l5 2.9 v5.8 l-5 2.9 l-5 -2.9 v-5.8z" fill="#615ced"/>`],
   ];
-  const CORES_VAGAO = ['#d8cbb3', '#c9baa0', '#d8cbb3', '#c9baa0', '#d8cbb3', '#c9baa0', '#d8cbb3'];
-  function roda(cx, r, cls = 'roda') {
-    return `<g class="${cls}"><circle cx="${cx}" cy="${351 - r}" r="${r}" fill="#1e1e1c" stroke="#7f7667" stroke-width="2"/>${[0, 45, 90, 135].map((a) => `<line x1="${cx - r + 3}" y1="${351 - r}" x2="${cx + r - 3}" y2="${351 - r}" stroke="#a39682" stroke-width="1.6" transform="rotate(${a} ${cx} ${351 - r})"/>`).join('')}<circle cx="${cx}" cy="${351 - r}" r="3" fill="#c8643a"/></g>`;
+  const roda = (cx, r = 9) => `<g class="roda"><circle cx="${cx}" cy="${108 - r}" r="${r}" fill="${FUNDO}" stroke="${SAND}" stroke-width="1.5"/><path d="M${cx - r + 3} ${108 - r}h${2 * r - 6}M${cx} ${108 - 2 * r + 3}v${2 * r - 6}" stroke="${SAND}" stroke-width="1" opacity=".6"/></g>`;
+  function vagao([nome, logo]) {
+    return `<svg width="${150 * ESC}" height="${110 * ESC}" viewBox="0 0 150 110"><title>${nome}</title>
+      <rect x="2" y="18" width="146" height="72" rx="7" fill="${CORPO}" stroke="${SAND}" stroke-width="1.5"/>
+      <line x1="2" y1="80" x2="148" y2="80" stroke="${SAND}" stroke-width="1" opacity=".35"/>
+      ${logo(75, 44)}
+      <text x="75" y="74" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="1.6" fill="${SAND}">${nome.toUpperCase()}</text>
+      ${roda(30)}${roda(120)}</svg>`;
   }
-  function vagao(i, x) {
-    const [nome, marca] = MODELOS[i];
-    return `<g transform="translate(${x} 0)"><g class="vagao"><title>${nome}</title>
-      <rect x="4" y="262" width="142" height="70" rx="9" fill="${CORES_VAGAO[i]}"/>
-      <rect x="0" y="256" width="150" height="10" rx="4" fill="#46423a"/>
-      <rect x="4" y="324" width="142" height="6" fill="#625b50"/>
-      <g transform="translate(0 -5)"><g class="vagao-marca">${marca(75)}</g></g>
-      <text x="75" y="319" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="800" font-size="12.5" fill="#1e1e1c">${nome}</text>
-      ${roda(32, 13)}${roda(118, 13)}
-      <rect x="146" y="314" width="16" height="5" rx="2" fill="#46423a"/></g></g>`;
-  }
-  function locomotiva(x, versao) {
-    return `<g transform="translate(${x} 0)"><g class="trem-corpo">
-      <polygon points="225,250 520,214 520,346 225,300" fill="url(#gFarol)" class="farol"/>
-      <g class="fumaca"><circle cx="202" cy="220" r="10" fill="#bfb6a5"/><circle cx="202" cy="220" r="10" fill="#bfb6a5"/><circle cx="202" cy="220" r="10" fill="#bfb6a5"/></g>
-      <rect x="0" y="226" width="92" height="106" rx="8" fill="#1f5e63"/>
-      <rect x="-6" y="218" width="104" height="12" rx="5" fill="#16474b"/>
-      <rect x="16" y="244" width="34" height="30" rx="4" fill="#f4efe5"/><rect x="56" y="244" width="22" height="30" rx="4" fill="#f4efe5" opacity=".85"/>
-      <circle cx="33" cy="262" r="5" fill="#c8643a"/>
-      <rect x="86" y="258" width="140" height="72" rx="30" fill="#35342f"/>
-      <rect x="86" y="300" width="140" height="8" fill="#c8643a"/>
-      <rect x="190" y="226" width="22" height="36" rx="3" fill="#c8643a"/><rect x="185" y="222" width="32" height="8" rx="3" fill="#a24f2c"/>
-      <rect x="140" y="246" width="18" height="16" rx="8" fill="#a39682"/>
-      <text x="152" y="290" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="19" fill="#f4efe5" letter-spacing="1.5">TRILHO</text>
-      <text x="46" y="298" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#f4efe5">v${esc(versao)}</text>
-      <circle cx="228" cy="276" r="9" fill="#f4efe5"/><circle cx="228" cy="276" r="5" fill="#fff8e6"/>
-      <polygon points="222,318 250,344 222,344" fill="#625b50"/>
-      ${roda(40, 17)}${roda(108, 19)}${roda(160, 19)}${roda(206, 14)}
-      <rect x="40" y="328" width="168" height="4" rx="2" fill="#a39682" class="biela"/></g></g>`;
+  function locomotiva(versao) {
+    return `<svg width="${200 * ESC}" height="${110 * ESC}" viewBox="0 0 200 110"><title>Trilho ${esc(versao)}</title>
+      <rect x="2" y="10" width="70" height="80" rx="6" fill="${CORPO}" stroke="${SAND}" stroke-width="1.5"/>
+      <rect x="14" y="22" width="22" height="20" rx="3" fill="none" stroke="${SAND}" stroke-width="1.5"/><rect x="42" y="22" width="18" height="20" rx="3" fill="none" stroke="${SAND}" stroke-width="1.5"/>
+      <path d="M72 38 h96 a22 22 0 0 1 22 22 v30 h-118z" fill="${CORPO}" stroke="${SAND}" stroke-width="1.5"/>
+      <rect x="146" y="20" width="14" height="18" fill="${CORPO}" stroke="${SAND}" stroke-width="1.5"/>
+      <circle cx="186" cy="56" r="4" fill="${SAND}"/>
+      <text x="126" y="70" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="17" fill="#fbf9f4" letter-spacing=".5">Trilho</text>
+      <text x="126" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="${SAND}">${esc(versao)}</text>
+      ${roda(26, 11)}${roda(92, 11)}${roda(130, 11)}${roda(170, 9)}</svg>`;
   }
   function montarTrem(versao) {
-    const g = $('#trem');
-    if (!g) return;
-    let x = 0, html = '';
-    for (let i = MODELOS.length - 1; i >= 0; i--) { html += vagao(i, x); x += 164; }
-    html += locomotiva(x, versao);
-    g.innerHTML = html;
-    g.setAttribute('transform', `translate(${1290 - x} 0)`);
-    let postes = '';
-    for (let p = 0; p <= 2000; p += 400) {
-      postes += `<g transform="translate(${p} 0)"><rect x="200" y="200" width="6" height="152" fill="#46423a"/><rect x="186" y="206" width="34" height="5" rx="2" fill="#46423a"/>
-        <path d="M206 210 Q406 236 606 210" fill="none" stroke="#625b50" stroke-width="1.2"/><path d="M190 210 Q390 240 590 210" fill="none" stroke="#625b50" stroke-width="1.2"/></g>`;
-    }
-    $('#postes').innerHTML = postes;
+    const t = $('#trem');
+    t.innerHTML = MODELOS.slice().reverse().map(vagao).join('') + locomotiva(versao);
+    const ajustar = () => {
+      const w = t.scrollWidth;
+      t.style.setProperty('--w', w + 'px');
+      t.style.setProperty('--dur', Math.round((innerWidth + w) / 95) + 's'); // ~95 px/s: dá para ler cada vagão
+    };
+    ajustar();
+    addEventListener('resize', ajustar);
   }
 
-  // ---------------- dinâmicas visuais ----------------
-  const mpCasca = '<div class="mp"><div class="mp-topo"><i></i><i></i><i></i></div><div class="mp-menu"><i></i><i class="at"></i><i></i><i></i><i></i></div><div class="mp-palco"><div class="mp-l c"></div><div class="mp-l"></div><div class="mp-linha"><i></i><i class="b"></i></div><div class="mp-linha"><i></i><i class="b w"></i></div><div class="mp-linha"><i></i><i class="b"></i></div></div></div>';
-  const linhas = (n, sel) => Array.from({ length: n }, (_, k) => `<div class="mp-linha ${k === sel ? 'anima-linha' : ''}"><i></i><i></i><i class="b ${['', 'w', 'e'][k % 3]}"></i></div>`).join('');
+  // ---------------- dinâmicas ----------------
   const DIN = [
-    { g: 'estrutura', t: 'Casca: topo, menu e palco', p: 'Topo escuro com a marca, menu lateral por seções e o palco claro onde a tela mora.',
-      i: ['Item atual com ponto que pulsa; seção abre em 180ms.', 'Abaixo de 900px o menu vira gaveta pela esquerda.', 'Um arquivo de menu alimenta lateral e gaveta, filtrado por permissão.'],
-      r: ['02-CASCA.md', '09-ACESSO-E-MENU.md'], d: mpCasca },
-    { g: 'estrutura', t: 'Lista → modal → edição', p: 'Clicar na linha abre o modal de detalhe. Nunca edição na tabela, nunca página só para ver.',
-      i: ['A pessoa nunca perde o lugar na lista.', 'A linha aberta fica marcada; ao fechar, a vista fica levemente tingida.', 'Editar sai do modal, salvar volta para ele.'],
-      r: ['03-LISTAGEM.md', '04-MODAL-DE-DETALHE.md'], d: `<div class="mp"><div class="mp-topo"><i></i><i></i></div><div class="mp-palco" style="left:6px">${linhas(5, 1)}</div><div class="mp-modal"><div class="mp-l c"></div><div class="mp-abas"><i></i><i></i><i></i><b></b></div><div class="mp-campos"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>` },
-    { g: 'estrutura', t: 'Modal de detalhe com abas', p: 'Ficha (resumo), faixa de ações e abas: "Dados" e uma aba para cada relação.',
-      i: ['Mostra todas as colunas, em seções por tema; nunca um bloco "Outros dados".', 'Leitura em formato de formulário, campos em 12 colunas.', 'Aba e registro aberto ficam na URL (?ver=, ?aba=).'],
-      r: ['04-MODAL-DE-DETALHE.md'], d: `<div class="mp" style="padding:10px"><div class="mp-l c"></div><div class="mp-l" style="width:60%"></div><div class="mp-abas"><i></i><i></i><i></i><b></b></div><div class="mp-campos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>` },
-    { g: 'estrutura', t: 'A linha da aba abre no lugar', v: '1.1', p: 'Na aba de relação, a linha expande ali mesmo com todos os campos e as ações do dia a dia.',
-      i: ['Botão "Abrir em <tela>" leva ao modal do registro na tela dele.', 'Decisão pesada fica na tela própria.', 'Dá para andar pelo sistema inteiro sem sair do lugar.'],
-      r: ['04-MODAL-DE-DETALHE.md'], d: `<div class="mp"><div class="mp-palco" style="left:6px;top:6px">${linhas(1)}<div class="mp-linha mp-linha sel"><i></i><i></i><i class="b"></i></div><div class="mp-exp"><i></i><i></i><i></i><i></i><em>Abrir em Atividades →</em></div>${linhas(2)}</div></div>` },
-    { g: 'estrutura', t: 'Guia de tela', p: 'Tela com regra de negócio abre com a faixa "Como funciona esta tela", em passos com ícone.',
-      i: ['Clicar num passo rola até a parte da tela e a destaca.', 'Esconder é lembrado por tela.', 'O guia também serve de documentação do produto.'],
-      r: ['07-GUIA-DE-TELA.md'], d: '<div class="mp mp-guia"><div class="mp-passos"><span><i>1</i>Recebe</span><span><i>2</i>Confere</span><span><i>3</i>Decide</span></div><div class="mp-alvo"></div></div>' },
-    { g: 'dado', t: 'Badge para estado, chip para coisa', p: 'Vocabulário fixo é badge com cor, ícone e texto; registro, código e documento é chip.',
-      i: ['A mesma palavra em todas as telas, de um mapa central.', 'Estado nunca só por cor (lei 9).', 'Badges e chips nunca encostam: grupo com espaço de 6px.'],
-      r: ['06-VOCABULARIO-VISUAL.md'], d: '<div class="mp mp-badges"><div class="mp-fila"><span class="bd ok">Validada</span><span class="bd al">Aguardando documento</span><span class="bd er">Recusada</span><span class="bd in">Em análise</span></div><div class="mp-fila"><span class="cp">▣ Grupo 2</span><span class="cp code">PEX405</span><span class="cp">◷ 40 h</span></div></div>' },
-    { g: 'dado', t: 'Nunca ID cru', p: 'Onde haveria um identificador aparece o nome útil do outro registro, vindo da API.',
-      i: ['Lista, cabeçalho, campo, aba e auditoria.', 'Sem nome: "Registro sem nome", nunca o ID.', 'Uma varredura automática procura IDs na tela.'],
-      r: ['06-VOCABULARIO-VISUAL.md', '13-CONTRATO-COM-A-API.md'], d: '<div class="mp mp-id"><span class="cru">01JD3K9QZ7XW2M4N8P6R</span><span class="bom cp">▣ Semana Acadêmica de SI</span></div>' },
-    { g: 'dado', t: 'Busca, filtros e estado na URL', p: 'A lista roda no servidor; página, busca, ordem, filtros, registro aberto e aba vivem no endereço.',
-      i: ['O link de um colega abre exatamente a mesma coisa.', 'Busca ao digitar; a lupa abre o modal de filtros.', 'Contagem por etapa nos botões de filtro.'],
-      r: ['03-LISTAGEM.md', '13-CONTRATO-COM-A-API.md'], d: '<div class="mp mp-url"><div class="mp-barra-url">/atividades<b>?q=semana&amp;grupo=3&amp;ver=a12</b></div><div class="mp-fila"><span class="bd in">Grupo 3</span><span class="cp">⌕ semana</span></div>' + linhas(2) + '</div>' },
-    { g: 'dado', t: 'Painel e auditoria', p: 'O painel responde "o que pede atenção agora"; a auditoria mostra quem mudou o quê, com antes e depois.',
-      i: ['Números que contam ao entrar; leitura em uma frase por bloco.', 'Toda ação com conta e pessoa (operador).', 'Valores na auditoria com as mesmas palavras e rótulos das telas.'],
-      r: ['12-PAINEL-E-AUDITORIA.md'], d: '<div class="mp mp-painel"><div class="mp-tiles"><div>47<small>pontos</small></div><div>23<small>faltam</small></div><div>2<small>atenção</small></div></div><div class="mp-aud">Situação: <s>Em análise</s> → <ins>Validada</ins> · Ana Lima (ana.lima)</div></div>' },
-    { g: 'acao', t: 'Formulário e erro no campo', v: '1.2', p: 'Erro de validação deixa o campo vermelho com a mensagem embaixo e leva o foco ao primeiro campo errado.',
-      i: ['Vale para o front e para o 422 do servidor, mapeado ao campo.', 'Campo em outra aba ou etapa: a tela vai até ela.', 'Foco só no envio, nunca ao sair de um campo.'],
-      r: ['05-FORMULARIO.md', '10-FEEDBACK-E-ESTADOS.md'], d: '<div class="mp mp-form"><div class="f1"><div class="mp-rot">Título da atividade</div><div class="mp-in"></div><div class="mp-msg">Informe o título.</div></div><div class="f2"><div class="mp-rot">Horas</div><div class="mp-in"></div></div><span class="mp-salvar">✓ Salvar</span></div>' },
-    { g: 'acao', t: 'Confirmação e retorno', p: 'Confirmação, sucesso e erro passam por um serviço de feedback; nada de alert do navegador.',
-      i: ['Cancelar à esquerda, confirmar à direita, com espaço entre eles.', 'Foco inicial em Cancelar; Esc cancela.', 'Depois do sucesso, mensagem curta e volta para onde a pessoa estava.'],
-      r: ['10-FEEDBACK-E-ESTADOS.md'], d: '<div class="mp"><div class="mp-conf"><b>Arquivar atividade?</b><div class="mp-l"></div><div class="mp-l" style="width:55%"></div><div><span>Cancelar</span><span class="p">Arquivar</span></div></div><div class="mp-toast">✓ Atividade arquivada.</div></div>' },
-    { g: 'acao', t: 'Exclusão lógica com prévia', p: 'Arquivar e restaurar; antes de confirmar, a prévia lista tudo o que será afetado.',
-      i: ['Não existe apagar de verdade em nenhuma tela.', 'Trilhas de log nunca entram na cascata ("mantidas").', 'O nível mais alto vê e restaura o que foi arquivado.'],
-      r: ['09-ACESSO-E-MENU.md', '13-CONTRATO-COM-A-API.md'], d: '<div class="mp mp-prev"><div class="linha"><span>Atividade</span><b>1</b></div><div class="linha"><span>Comprovantes</span><b>2</b></div><div class="linha kept"><span>Histórico (mantido)</span><b>5</b></div><span class="bd al estado">Arquivada · restaurável</span></div>' },
-    { g: 'acao', t: 'Acesso por nível', p: 'Dois eixos: nível (hierarquia) e permissão (o que faz). O que o nível não pode, não aparece.',
-      i: ['Esconder, não desabilitar.', 'O nível mais alto faz tudo, nunca barrado por falta de contexto.', 'Acesso sensível pede motivo e fica registrado.'],
-      r: ['09-ACESSO-E-MENU.md'], d: '<div class="mp mp-acesso"><div><b>Admin</b><i></i><i></i><i></i><i></i></div><div><b>Gestor</b><i></i><i></i><i class="x"></i><i></i></div><div><b>Leitura</b><i></i><i class="x"></i><i class="x"></i><i class="x"></i></div></div>' },
-    { g: 'base', t: 'Celular: só rola na vertical', p: 'Tabela vira cartões, abas quebram de linha, menu vira gaveta pela esquerda.',
-      i: ['Rolagem lateral é defeito, com varredura automática.', 'Alvos de toque de 44px.', 'Modal ocupa a tela com as partes fixas.'],
-      r: ['11-RESPONSIVO-E-ACESSIBILIDADE.md'], d: '<div class="mp-cel"><div class="mp-cel-tela"><div class="mp-cartao"><i></i><i></i></div><div class="mp-cartao"><i></i><i></i></div><div class="mp-cartao"><i></i><i></i></div><div class="mp-gaveta"><i></i><i></i><i></i><i></i></div></div></div>' },
-    { g: 'base', t: 'Tokens e cor de exceção', p: 'Toda cor, raio e fonte vem de tokens escopados no painel. Um botão primário por tela.',
-      i: ['Neutros quentes entre charcoal e areia.', 'Duas cores de realce, em dose pequena.', 'Sem faixa colorida na lateral, sem sombra em item de menu.'],
-      r: ['01-TOKENS.md', '00-PRINCIPIOS.md'], d: '<div class="mp mp-tokens"><div class="t1">neutro-900</div><div class="t2">areia</div><div class="t3">realce 1</div><div class="t4">realce 2</div><div class="t5">sucesso</div><div class="t6">alerta</div><div class="t7">erro</div><div class="t8">info</div></div>' },
-    { g: 'base', t: 'Movimento com função', p: 'Animação leve e que explica: entrada do modal, abrir seção, pulso do atual, números que contam.',
-      i: ['Modal: opacidade + 6px em 160ms.', 'Seção do menu: 180ms.', 'Tudo desliga com prefers-reduced-motion.'],
-      r: ['01-TOKENS.md', '11-RESPONSIVO-E-ACESSIBILIDADE.md'], d: '<div class="mp mp-mov"><div><span>modal 160ms</span><i style="--d:.8s"></i></div><div><span>menu 180ms</span><i style="--d:.9s"></i></div><div><span>pulso</span><i style="--d:1.8s"></i></div><div><span>contagem</span><i style="--d:1.2s"></i></div></div>' },
-    { g: 'base', t: 'Contrato com a API', p: 'O front e o back falam o mesmo envelope: lista paginada, detalhe completo, rótulos no lugar de ID, 422 por campo.',
-      i: ['A API entrega o que a tela precisa.', 'Chaves do payload iguais às da validação.', 'Campo imutável depois de usado: 422 naquele campo.'],
-      r: ['13-CONTRATO-COM-A-API.md', 'back/docs/arquitetura/PAINEL.md'], d: '<div class="mp mp-api"><pre>{ <span class="k">"message"</span>: <span class="s">"Confira os campos."</span>,\n  <span class="k">"errors"</span>: {\n    <span class="k">"hours"</span>: [<span class="s">"Informe as horas."</span>]\n  } }</pre></div>' },
+    ['Estrutura', [
+      ['panel-left', 'Casca: topo, menu e palco', 'Topo charcoal com a marca, menu lateral por seções e o palco claro onde a tela mora.', ['Um arquivo de menu alimenta a lateral e a gaveta do celular, filtrado por permissão.'], ['02-CASCA.md', '09-ACESSO-E-MENU.md']],
+      ['list', 'Lista, modal, edição', 'Clicar na linha abre o modal de detalhe. Nunca edição na tabela, nunca página só para ver.', ['A pessoa nunca perde o lugar na lista; a linha aberta fica marcada.'], ['03-LISTAGEM.md', '04-MODAL-DE-DETALHE.md']],
+      ['app-window', 'Modal de detalhe com abas', 'Ficha, faixa de ações e abas: "Dados" e uma aba para cada relação.', ['Mostra todas as colunas, em seções por tema; nunca um bloco "Outros dados".'], ['04-MODAL-DE-DETALHE.md']],
+      ['chevrons-up-down', 'A linha da aba abre no lugar', 'Na aba de relação, a linha expande ali mesmo com os campos e as ações do dia a dia.', ['"Abrir em <tela>" leva ao modal do registro na tela dele.'], ['04-MODAL-DE-DETALHE.md'], '1.1'],
+      ['map', 'Guia de tela', 'Tela com regra de negócio abre com "Como funciona esta tela", em passos numerados.', ['Clicar num passo leva até a parte da tela e a destaca.'], ['07-GUIA-DE-TELA.md']],
+    ]],
+    ['Dado na tela', [
+      ['tag', 'Badge para estado, chip para coisa', 'Vocabulário fixo é badge com ícone e texto; registro, código e documento é chip.', ['A mesma palavra em todas as telas, vinda de um mapa só. Estado nunca só por cor.'], ['06-VOCABULARIO-VISUAL.md']],
+      ['eye-off', 'Nunca ID cru', 'Onde haveria um identificador aparece o nome útil do outro registro, vindo da API.', ['Uma varredura automática procura IDs na tela.'], ['06-VOCABULARIO-VISUAL.md', '13-CONTRATO-COM-A-API.md']],
+      ['link', 'Estado na URL', 'Página, busca, ordem, filtros, registro aberto e aba vivem no endereço.', ['O link de um colega abre exatamente a mesma coisa.'], ['03-LISTAGEM.md']],
+      ['activity', 'Painel e auditoria', 'O painel responde o que pede atenção agora; a auditoria mostra quem mudou o quê, com antes e depois.', ['Valores na auditoria com as mesmas palavras das telas.'], ['12-PAINEL-E-AUDITORIA.md']],
+    ]],
+    ['Ação e retorno', [
+      ['text-cursor-input', 'Erro leva ao campo', 'Erro de validação deixa o campo vermelho com a mensagem embaixo e leva o foco ao primeiro campo errado.', ['Vale para o front e para o 422 do servidor; abre a aba ou etapa do campo.'], ['05-FORMULARIO.md', '10-FEEDBACK-E-ESTADOS.md'], '1.2'],
+      ['message-circle', 'Confirmação e retorno', 'Confirmação, sucesso e erro passam por um serviço de feedback; nada de alert do navegador.', ['Cancelar à esquerda, confirmar à direita; foco inicial em Cancelar.'], ['10-FEEDBACK-E-ESTADOS.md']],
+      ['archive', 'Exclusão lógica com prévia', 'Arquivar e restaurar; antes de confirmar, a prévia lista tudo o que será afetado.', ['Não existe apagar de verdade em nenhuma tela.'], ['09-ACESSO-E-MENU.md', '13-CONTRATO-COM-A-API.md']],
+      ['shield', 'Acesso por nível', 'Nível e permissão. O que o nível não pode, não aparece.', ['Acesso sensível pede motivo e fica registrado.'], ['09-ACESSO-E-MENU.md']],
+    ]],
+    ['Base', [
+      ['smartphone', 'Celular só rola na vertical', 'Tabela vira cartões, abas quebram de linha, menu vira gaveta.', ['Rolagem lateral é defeito; alvos de toque de 44px.'], ['11-RESPONSIVO-E-ACESSIBILIDADE.md']],
+      ['palette', 'Tokens', 'Toda cor, raio e fonte vem de tokens escopados no painel. Um botão primário por tela.', ['Neutros quentes entre charcoal e areia; sem faixa colorida lateral, sem sombra em menu.'], ['01-TOKENS.md', '00-PRINCIPIOS.md']],
+      ['timer', 'Movimento com função', 'Animação curta e que explica: entrada do modal, abrir seção, números que contam.', ['Tudo desliga com prefers-reduced-motion.'], ['01-TOKENS.md']],
+      ['plug', 'Contrato com a API', 'Front e back falam o mesmo envelope: lista paginada, detalhe completo, rótulos no lugar de ID, 422 por campo.', [], ['13-CONTRATO-COM-A-API.md', 'back/docs/arquitetura/PAINEL.md']],
+    ]],
   ];
-  function montarDinamicas() {
-    $('#dinGrade').innerHTML = DIN.map((d, k) => `<article class="din revela" data-g="${d.g}">
-      <div class="din-palco" aria-hidden="true">${d.d}</div>
-      <div class="din-txt"><div class="din-cab"><span>${String(k + 1).padStart(2, '0')}</span><h3>${esc(d.t)}</h3>${d.v ? `<em class="din-nova">v${d.v}</em>` : ''}</div>
-      <p>${esc(d.p)}</p><ul>${d.i.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="din-ref">${d.r.map((f) => `<a href="${doc(f)}" target="_blank" rel="noopener">${esc(f.split('/').pop())}</a>`).join('')}</div></div></article>`).join('');
-    document.querySelectorAll('.din-f').forEach((b) => b.onclick = () => {
-      document.querySelectorAll('.din-f').forEach((x) => x.classList.toggle('ativo', x === b));
-      document.querySelectorAll('.din').forEach((c) => c.hidden = !!b.dataset.g && c.dataset.g !== b.dataset.g);
-    });
+  function montarDin() {
+    $('#dinLista').innerHTML = DIN.map(([g, xs]) => `<h3>${g}</h3>` + xs.map(([ic, t, p, li, refs, v]) => `<div class="din">
+      <span class="ic">${svg(ic)}</span>
+      <div><b>${esc(t)}</b>${v ? `<span class="novo">v${v}</span>` : ''}</div>
+      <div><p>${esc(p)}</p>${li.length ? `<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <div class="refs">${refs.map((f) => `<a href="${docUrl(f)}" target="_blank" rel="noopener">${esc(f.split('/').pop())}</a>`).join('')}</div></div>`).join('')).join('');
   }
 
-  // ---------------- kit, leis, versões ----------------
+  // ---------------- kit e versões ----------------
   const md = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   function montarKit(k) {
     const n = k.numeros;
-    [['nLeis', n.leis], ['nDocs', n.docs_padrao], ['nArq', n.docs_arquitetura], ['nSkills', n.skills]].forEach(([id, v]) => $('#' + id).dataset.conta = v);
-    $('#docsLista').innerHTML = k.docs_padrao.map((d) => `<a class="doc" href="${doc(d.arquivo)}" target="_blank" rel="noopener"><i>${d.arquivo.slice(0, 2)}</i>${esc(d.titulo)}</a>`).join('');
-    $('#leisLista').innerHTML = k.leis.map((l) => `<li><span class="n">${l.n}</span><div><b>${esc(l.titulo)}</b><p>${md(l.texto)}</p></div></li>`).join('');
-    $('#arvSkF').textContent = `${k.skills_front.length} skills: ${k.skills_front.slice(0, 2).join(', ')}…`;
-    $('#arvSkB').textContent = `${k.skills_back.length} skills: ${k.skills_back.slice(0, 2).join(', ')}…`;
+    $('#nLeis').textContent = n.leis; $('#nDocs').textContent = n.docs_padrao; $('#nArq').textContent = n.docs_arquitetura; $('#nSkills').textContent = n.skills;
+    $('#lvBack').textContent = `${n.docs_arquitetura} documentos · ${k.skills_back.length} skills`;
+    $('#lvFront').textContent = `${n.docs_padrao} documentos · ${k.skills_front.length} skills`;
+    $('#docsLista').innerHTML = k.docs_padrao.map((d) => `<tr><td class="n">${d.arquivo.slice(0, 2)}</td><td><a href="${docUrl(d.arquivo)}" target="_blank" rel="noopener">${esc(d.titulo)}</a></td></tr>`).join('');
+    $('#skills').innerHTML = [...k.skills_front, ...k.skills_back].map((s) => `<code>${esc(s)}</code>`).join('');
+    $('#leisLista').innerHTML = k.leis.map((l) => `<tr><td class="n">${l.n}</td><td><b>${esc(l.titulo)}</b><p>${md(l.texto)}</p></td></tr>`).join('');
   }
-  function data(iso) { const [a, m, d] = iso.split('-'); return `${d}/${m}/${a}`; }
+  const data = (iso) => iso.split('-').reverse().join('/');
   function montarVersoes(vs) {
-    const v0 = vs[0].versao;
-    ['versaoTopo', 'versaoHero', 'versaoRodape'].forEach((id) => $('#' + id).textContent = 'v' + v0);
-    $('#linhaTempo').innerHTML = vs.map((v, k) => `<li class="versao revela ${k === 0 ? 'atual' : ''}"><div class="versao-cartao">
-      <div class="versao-cab"><span class="versao-n">v${esc(v.versao)}</span><h3>${esc(v.titulo)}</h3><span class="tipo ${esc(v.tipo)}">${v.tipo === 'lancamento' ? 'lançamento' : esc(v.tipo)}</span><span class="versao-data">${data(v.data)}${k === 0 ? ' · atual' : ''}</span></div>
-      <p class="versao-resumo">${esc(v.resumo)}</p><ul>${v.mudancas.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-      <div class="versao-pe"><span>Origem: ${esc(v.origem)}</span></div>
-      <div class="versao-pe" style="margin-top:8px"><a href="${GH}/commit/${esc(v.commit)}" target="_blank" rel="noopener">commit ${esc(v.commit)}</a>${v.arquivos.slice(0, 5).map((f) => `<a href="${GH}/${f.endsWith('/') ? 'tree' : 'blob'}/main/${esc(f)}" target="_blank" rel="noopener">${esc(f.split('/').filter(Boolean).pop())}</a>`).join('')}</div>
-      </div></li>`).join('');
-    return v0;
+    document.querySelectorAll('.js-versao').forEach((e) => { e.textContent = 'v' + vs[0].versao; });
+    $('#linhaTempo').innerHTML = vs.map((v, i) => `<article class="versao">
+      <div><span class="versao-n">${esc(v.versao)}</span><span class="versao-d">${data(v.data)}</span>${i === 0 ? '<span class="atual">Atual</span>' : ''}</div>
+      <div><h3>${esc(v.titulo)}</h3><p>${esc(v.resumo)}</p><ul>${v.mudancas.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      <div class="pe"><span>Origem: ${esc(v.origem)}</span><a href="${GH}/commit/${esc(v.commit)}" target="_blank" rel="noopener">${esc(v.commit)}</a></div></div></article>`).join('');
+    return 'v' + vs[0].versao;
   }
 
-  // ---------------- comportamento da página ----------------
-  function contar(el) {
-    const alvo = +el.dataset.conta;
-    if (reduz) { el.textContent = alvo; return; }
-    const t0 = performance.now();
-    const passo = (t) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-    setTimeout(() => { el.textContent = alvo; }, 1100);
-  }
-  function observar() {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('visivel');
-      if (e.target.matches('[data-conta]')) contar(e.target);
-      io.unobserve(e.target);
-    }), { threshold: .18 });
-    document.querySelectorAll('.revela, [data-conta]').forEach((el) => io.observe(el));
-    // estações: o trem anda até a última estação que entrou na tela
-    const lis = [...document.querySelectorAll('#estacoes li')];
-    const io2 = new IntersectionObserver(() => {
-      let ult = -1;
-      lis.forEach((li, k) => { const r = li.getBoundingClientRect(); if (r.top < innerHeight * .8) ult = k; });
-      lis.forEach((li, k) => li.classList.toggle('chegou', k <= ult));
-      $('#linhaTrem').style.setProperty('--e', Math.max(0, ult) / (lis.length - 1));
-    }, { threshold: [0, .5, 1] });
-    lis.forEach((li) => io2.observe(li));
-    addEventListener('scroll', () => io2.takeRecords && lis.forEach(() => {}), { passive: true });
-    // menu atual
-    const secs = ['como', 'kit', 'dinamicas', 'demo', 'versoes'].map((id) => document.getElementById(id));
-    const io3 = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('atual', a.getAttribute('href') === '#' + e.target.id));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    secs.forEach((s) => s && io3.observe(s));
-  }
-  function progresso() {
-    const t = $('#progTrem');
-    const f = () => { const h = document.documentElement; t.style.setProperty('--p', h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)); };
-    addEventListener('scroll', f, { passive: true }); f();
-  }
-  function aviso(txt) { const a = $('#aviso'); a.textContent = txt; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2000); }
+  function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 1800); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copiar]');
-    if (b) navigator.clipboard.writeText(b.dataset.copiar).then(() => aviso('Comando copiado.'));
+    if (b) navigator.clipboard?.writeText(b.dataset.copiar).then(() => aviso('Comando copiado.'));
   });
-  window.trilhoAviso = aviso;
 
   async function iniciar() {
-    montarDinamicas();
-    let versao = '1.2.0';
+    icones();
+    montarDin();
+    let versao = 'v1.2.0';
     try {
       const [k, v] = await Promise.all([fetch('data/kit.json').then((r) => r.json()), fetch('data/versoes.json').then((r) => r.json())]);
       montarKit(k);
       versao = montarVersoes(v.versoes);
     } catch (e) { console.warn('dados do kit indisponíveis', e); }
     montarTrem(versao);
-    observar();
-    progresso();
   }
   iniciar();
 })();
