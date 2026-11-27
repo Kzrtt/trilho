@@ -77,6 +77,7 @@
       const w = t.scrollWidth;
       t.style.setProperty('--w', w + 'px');
       t.style.setProperty('--dur', Math.round((innerWidth + w) / 95) + 's'); // ~95 px/s: dá para ler cada vagão
+      t.style.animationDelay = `-${Math.round(((w + innerWidth * 0.55) / 95) * 10) / 10}s`; // a página abre com o trem já na tela
     };
     ajustar();
     addEventListener('resize', ajustar);
