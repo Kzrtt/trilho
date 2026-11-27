@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon-v2.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=24">
+<link rel="stylesheet" href="assets/site.css?v=32">
 <link rel="stylesheet" href="assets/horas.css?v=21">
 </head>
 <body>
@@ -22,6 +22,7 @@
     <a href="#ideia">A ideia</a><a href="#kit">O kit</a><a href="#dinamicas">Dinâmicas</a><a href="#demo">Exemplo</a><a href="#versoes">Versões</a>
   </nav>
   <a class="gh" href="https://github.com/Kzrtt/trilho" target="_blank" rel="noopener"><span data-ic="github"></span>GitHub</a>
+  <div class="topo-trilho" aria-hidden="true"><i></i><b id="topoTrem"></b></div>
 </header>
 
 <main>
@@ -62,12 +63,13 @@
     <div class="vs">vs</div>
     <div class="quadro escuro"><h3>O kit</h3><ul><li>Casca, lista, modal e formulário</li><li>Vocabulário visual, estados e erros</li><li>Módulos, contrato da API e auditoria</li><li>Como cada entrega é verificada</li></ul></div>
   </div>
+  <div class="linha-passos"><div class="trem-passos" id="tremPassos" aria-hidden="true"></div>
   <ol class="passos">
     <li><b>Copie o kit</b><span><code>front/</code> e <code>back/</code> vão para os repositórios do projeto.</span></li>
     <li><b>Descreva o negócio</b><span>Em linguagem natural; a skill <code>prontuario</code> vira os documentos de domínio.</span></li>
     <li><b>O agente constrói</b><span>Módulo, tabela, tela e cadastro saem pelas skills, com testes de guarda.</span></li>
     <li><b>Você valida</b><span>Cada entrega traz relatório e telas. Lição nova vira regra e o kit sobe de versão.</span></li>
-  </ol>
+  </ol></div>
 </section>
 
 <section class="pagina" id="kit">
@@ -140,7 +142,7 @@
 </section>
 </main>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=31"></script>
 <script src="assets/horas.js?v=21"></script>
 </body>
 </html>

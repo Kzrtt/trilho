@@ -146,6 +146,50 @@
     if (b) navigator.clipboard?.writeText(b.dataset.copiar).then(() => aviso('Comando copiado.'));
   });
 
+  // ---------------- pequenos trens pela página ----------------
+  // locomotiva de perfil, no mesmo traço da capa; dir = 'h' (anda para a direita) ou 'v' (desce)
+  const LOCO = (cor = '#1e1e1c', fundo = '#fbf9f4') => `<svg viewBox="0 0 52 18" aria-hidden="true"><rect x="1" y="3" width="16" height="11" rx="2" fill="${fundo}" stroke="${cor}" stroke-width="1.4"/><path d="M17 7h23a6 6 0 0 1 6 6v1H17z" fill="${cor}"/><rect x="34" y="2" width="4" height="5" fill="${cor}"/><circle cx="6" cy="15.5" r="2.2" fill="${cor}"/><circle cx="24" cy="15.5" r="2.2" fill="${cor}"/><circle cx="38" cy="15.5" r="2.2" fill="${cor}"/><rect x="4" y="5.5" width="5" height="4" rx="1" fill="${cor}"/></svg>`;
+  const LOCO_V = `<svg viewBox="0 0 28 58" aria-hidden="true"><rect x="5" y="2" width="18" height="16" rx="3" fill="#fbf9f4" stroke="#1e1e1c" stroke-width="1.5"/><path d="M5 18h18v26a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#1e1e1c"/><circle cx="14" cy="47" r="2.4" fill="#d8cbb3"/><rect x="9" y="6" width="10" height="6" rx="1.5" fill="#1e1e1c"/></svg>`;
+  function detalhesDeTrilho() {
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 1. barra de leitura sob o topo
+    const tt = $('#topoTrem'); tt.innerHTML = LOCO('#d8cbb3', '#1e1e1c');
+    const barra = document.querySelector('.topo-trilho');
+    // 2. o trenzinho que corre o trilho de cada capítulo quando ele entra na tela
+    document.querySelectorAll('.cap').forEach((c) => { const m = document.createElement('span'); m.className = 'mini-trem'; m.innerHTML = LOCO(); c.appendChild(m); });
+    // 3. estações do "como funciona"
+    const tp = $('#tremPassos'); tp.innerHTML = LOCO();
+    const passos = [...document.querySelectorAll('.passos li')];
+    // 4. linha do tempo: locomotiva que desce o trilho com a rolagem
+    const lt = $('#linhaTempo');
+    const tv = document.createElement('span'); tv.className = 'trem-tempo'; tv.innerHTML = LOCO_V; lt.appendChild(tv);
+    const vs = [...lt.querySelectorAll('.versao')]; vs[0]?.classList.add('atual-v');
+    // aparição suave
+    const surgir = [...document.querySelectorAll('.texto, .decide, .stats, .duas, .din, .versao, .janela, .fecho-in')];
+    surgir.forEach((e) => e.classList.add('surge'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.classList.contains('cap') ? 'passou' : 'visto');
+      if (e.target.classList.contains('cap')) e.target.style.setProperty('--fim', e.target.clientWidth + 10 + 'px');
+      io.unobserve(e.target);
+    }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    if (reduz) surgir.forEach((e) => e.classList.add('visto')); else [...surgir, ...document.querySelectorAll('.cap')].forEach((e) => io.observe(e));
+    const rolar = () => {
+      const h = document.documentElement, vh = innerHeight;
+      barra.style.setProperty('--p', Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - vh)));
+      // estações: o trem para na última que passou de 75% da tela
+      let ult = -1; passos.forEach((li, k) => { if (li.getBoundingClientRect().top < vh * .75) ult = k; });
+      passos.forEach((li, k) => li.classList.toggle('chegou', k <= ult));
+      if (ult >= 0 && passos[ult]) tp.style.transform = `translateX(${passos[ult].offsetLeft}px)`;
+      else tp.style.transform = 'translateX(0)';
+      // linha do tempo
+      const r = lt.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * .55 - r.top) / Math.max(1, r.height - 60)));
+      tv.style.transform = `translateY(${p * (r.height - 58)}px)`;
+    };
+    addEventListener('scroll', rolar, { passive: true }); addEventListener('resize', rolar); rolar();
+  }
+
   async function iniciar() {
     icones();
     montarDin();
@@ -156,6 +200,7 @@
       versao = montarVersoes(v.versoes);
     } catch (e) { console.warn('dados do kit indisponíveis', e); }
     montarTrem(versao);
+    detalhesDeTrilho();
   }
   iniciar();
 })();
