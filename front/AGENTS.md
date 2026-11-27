@@ -48,8 +48,9 @@ Cada lei tem o motivo. Quando duas parecerem colidir, vale a de número menor.
    bloco genérico ("Outros dados", "Todos os campos"): cada campo entra na seção que já
    existe; seção nova só se nenhuma servir.
 3. **Relação vira aba.** O modal tem a aba "Dados" e uma aba para cada tipo de registro
-   ligado (Unidade → usuários, pacientes...). A linha de uma aba abre o modal daquele
-   registro. *Motivo: dá para andar pelo sistema inteiro sem sair do lugar.*
+   ligado (Unidade → usuários, pacientes...). A linha de uma aba **expande no próprio
+   lugar** (todos os campos + as ações do dia a dia) e tem o botão "Abrir em <tela>" para
+   o modal do registro. *Motivo: dá para andar pelo sistema inteiro sem sair do lugar.*
 4. **Tudo se edita.** Toda coluna é editável por quem tem permissão, menos chave
    primária, datas de controle e segredos. O nível mais alto (Admin) edita e vê tudo,
    inclusive registros excluídos, e nunca é barrado por falta de contexto.

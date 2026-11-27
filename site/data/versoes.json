@@ -1,0 +1,55 @@
+{
+  "_como_usar": "Uma entrada por versão, a mais nova primeiro. Ao subir uma versão do Trilho: acrescente aqui (versao, data, titulo, resumo, mudancas, arquivos, commit), rode `python3 site/gerar.py` (atualiza os números do kit) e faça o commit junto com a mudança. A landing mostra esta lista na linha do tempo.",
+  "versoes": [
+    {
+      "versao": "1.2.0",
+      "data": "2026-11-27",
+      "titulo": "Erro de validação leva ao campo",
+      "tipo": "comportamento",
+      "resumo": "Todo erro de validação, do front ou do servidor, deixa o campo vermelho com a mensagem embaixo e leva o foco ao primeiro campo errado.",
+      "mudancas": [
+        "Formulário (§5): campo inválido sempre vermelho (borda e rótulo) e com a mensagem do que está errado, nunca só um diálogo que some.",
+        "O foco vai para o primeiro campo inválido, com rolagem até ele; se está em outra aba ou etapa, a tela vai para ela antes.",
+        "O 422 do servidor cai embaixo do campo que ele nomeia, com foco nele; só o que não tem campo vira alerta no topo.",
+        "Foco automático só no envio, nunca ao sair de um campo.",
+        "Peça nova no kit: focusFirstInvalid / applyServerErrors, chamada por todo envio.",
+        "Lei 3 atualizada para a linha que expande no próprio lugar (v1.1)."
+      ],
+      "arquivos": ["front/AGENTS.md", "front/docs/padrao/05-FORMULARIO.md", "front/docs/padrao/10-FEEDBACK-E-ESTADOS.md", "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md", "front/docs/padrao/15-VERIFICACAO.md", "front/.claude/skills/novo-cadastro", "front/.claude/skills/revisao-visual"],
+      "origem": "Fibro+: formulários que marcavam o erro e deixavam o foco no botão.",
+      "commit": "2bb6182"
+    },
+    {
+      "versao": "1.1.0",
+      "data": "2026-11-22",
+      "titulo": "A linha da aba abre no próprio lugar",
+      "tipo": "comportamento",
+      "resumo": "Nas abas de relação do modal, a linha expande ali mesmo (todos os campos e as ações do dia a dia) e o botão \"Abrir em <tela>\" leva ao modal do registro na tela dele.",
+      "mudancas": [
+        "Modal de detalhe (§4): a linha de uma aba expande no próprio lugar em vez de trocar de tela.",
+        "Botão \"Abrir em <tela>\" em cada linha, para as decisões pesadas na tela própria do registro.",
+        "Peça nova no kit: a linha expansível da tabela de relação.",
+        "Lista de verificação e manual atualizados, com a tela nova."
+      ],
+      "arquivos": ["front/docs/padrao/00-PRINCIPIOS.md", "front/docs/padrao/04-MODAL-DE-DETALHE.md", "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md", "front/docs/padrao/15-VERIFICACAO.md", "manual/Manual-do-Trilho.pdf"],
+      "origem": "Fibro+: equipe que perdia o lugar ao sair do paciente para ver um credenciamento.",
+      "commit": "3763293"
+    },
+    {
+      "versao": "1.0.0",
+      "data": "2026-11-16",
+      "titulo": "Primeira versão do Trilho",
+      "tipo": "lancamento",
+      "resumo": "Arquivos orientadores de front e back, skills e o manual em PDF, extraídos do Fibro+ e do Urban Pass.",
+      "mudancas": [
+        "front/: as 20 leis do painel, 16 documentos do padrão visual e de comportamento e as skills de tela.",
+        "back/: o paradigma modular do servidor e o contrato do painel, com as skills de feature, módulo e documentação viva.",
+        "Manual do Trilho em PDF, com telas do Fibro+ e do Urban Pass.",
+        "COMO_USAR.md e PROMPTS.md: instalação e exemplos de pedidos."
+      ],
+      "arquivos": ["front/", "back/", "manual/", "COMO_USAR.md", "PROMPTS.md"],
+      "origem": "Fibro+ (Angular) e Urban Pass (React), sobre o template Laravel modular.",
+      "commit": "61eb12d"
+    }
+  ]
+}

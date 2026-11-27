@@ -1,5 +1,7 @@
 # Trilho
 
+**Site: https://trilho.psyches-archive.com.br** · versão atual e linha do tempo, as dinâmicas visuais e um mini-sistema feito no kit para experimentar.
+
 Conjunto de arquivos orientadores (`AGENTS.md`, `CLAUDE.md`, documentos de apoio e skills)
 para construir sistemas com **a mesma arquitetura no servidor e a mesma lógica visual na
 interface**, descrevendo só o negócio em linguagem natural.
@@ -29,6 +31,7 @@ front/    arquivos do repositório da interface (qualquer framework)
                         guia-de-tela, revisao-visual
 
 manual/   o manual em PDF (como funciona e como os sistemas saem) e o que o gera
+site/     a landing (trilho.psyches-archive.com.br) e a linha do tempo das versões (site/data/versoes.json)
 COMO_USAR.md   instalação e o caminho de um projeto novo
 PROMPTS.md     exemplos de pedidos em linguagem natural e o que cada um aciona
 ```

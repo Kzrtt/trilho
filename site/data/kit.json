@@ -1,0 +1,208 @@
+{
+ "versao": "1.2.0",
+ "leis": [
+  {
+   "n": 1,
+   "titulo": "Lista → modal → edição",
+   "texto": "Clicar numa linha (ou na seta dela) abre o modal de detalhe. Não existe edição dentro da tabela, nem página só para ver um registro. *Motivo: a pessoa nunca perde o lugar na lista.*"
+  },
+  {
+   "n": 2,
+   "titulo": "O modal mostra tudo",
+   "texto": "Todas as colunas da tabela aparecem no detalhe, em seções por tema. Ficam de fora só segredos (senha, token) e a data de exclusão. Proibido bloco genérico (\"Outros dados\", \"Todos os campos\"): cada campo entra na seção que já existe; seção nova só se nenhuma servir."
+  },
+  {
+   "n": 3,
+   "titulo": "Relação vira aba",
+   "texto": "O modal tem a aba \"Dados\" e uma aba para cada tipo de registro ligado (Unidade → usuários, pacientes...). A linha de uma aba expande no próprio lugar (todos os campos + as ações do dia a dia) e tem o botão \"Abrir em <tela>\" para o modal do registro. *Motivo: dá para andar pelo sistema inteiro sem sair do lugar.*"
+  },
+  {
+   "n": 4,
+   "titulo": "Tudo se edita",
+   "texto": "Toda coluna é editável por quem tem permissão, menos chave primária, datas de controle e segredos. O nível mais alto (Admin) edita e vê tudo, inclusive registros excluídos, e nunca é barrado por falta de contexto."
+  },
+  {
+   "n": 5,
+   "titulo": "Nunca ID cru",
+   "texto": "Em lista, cabeçalho de modal, campo, aba ou auditoria: no lugar do identificador aparece um nome útil do outro registro. Sem nome, \"Registro sem nome\"; o ID nunca."
+  },
+  {
+   "n": 6,
+   "titulo": "Vocabulário fixo é badge; coisa é chip",
+   "texto": "Status, tipo, papel, sim/não: badge com cor, ícone e texto. Registro vinculado, código, documento: chip. Texto cru nesses casos é defeito. A mesma palavra em todas as telas, vinda de um mapa central."
+  },
+  {
+   "n": 7,
+   "titulo": "Vínculo se escolhe numa lista com busca",
+   "texto": "Nunca texto livre para ligar um registro a outro. Valor de conjunto fechado é select."
+  },
+  {
+   "n": 8,
+   "titulo": "Cor é exceção",
+   "texto": "Um botão primário por tela. Todo o resto é neutro. Cor aparece em estado (badge, alerta), perigo, sucesso e nas duas cores de realce, em dose pequena. Sem faixa colorida na lateral de cartão ou item. Sem sombra em item de menu."
+  },
+  {
+   "n": 9,
+   "titulo": "Estado nunca só por cor",
+   "texto": "Sempre cor + ícone + texto."
+  },
+  {
+   "n": 10,
+   "titulo": "A lista roda no servidor e o estado mora na URL",
+   "texto": "Página, tamanho, busca, ordem, filtros, registro aberto (?ver=) e aba (?aba=) estão no endereço: o link de um colega abre a mesma coisa."
+  },
+  {
+   "n": 11,
+   "titulo": "Exclusão é lógica",
+   "texto": "Arquivar/restaurar, com prévia do que será afetado antes de confirmar. Não existe apagar de verdade em nenhuma tela."
+  },
+  {
+   "n": 12,
+   "titulo": "Tela complexa tem guia no topo",
+   "texto": "Fluxo com regra de negócio (fila, aprovação, emissão) abre com a faixa de passos \"Como funciona esta tela\"."
+  },
+  {
+   "n": 13,
+   "titulo": "Um menu, uma definição",
+   "texto": "O mesmo arquivo alimenta a lateral e a gaveta do celular, filtrado por permissão. O que o nível não pode fazer não aparece. Tabela que já se edita dentro de um pai não ganha item de menu."
+  },
+  {
+   "n": 14,
+   "titulo": "Integrar ao que existe",
+   "texto": "Dado novo entra na tela, na seção e no modal que já tratam do assunto. Nunca uma área paralela (\"Dados\", \"Extras\", \"Avançado\")."
+  },
+  {
+   "n": 15,
+   "titulo": "Mensagem pelo serviço de feedback",
+   "texto": "Confirmação, sucesso e erro usam o serviço próprio; alert/confirm do navegador não. Erro de validação (do front ou 422) deixa o campo vermelho com a mensagem embaixo e leva o foco ao primeiro campo inválido (rolando até ele e abrindo a aba/etapa dele). Ver 05-FORMULARIO.md §5."
+  },
+  {
+   "n": 16,
+   "titulo": "No celular só rola na vertical",
+   "texto": "Tabela vira cartões, abas quebram de linha, menu vira gaveta pela esquerda. Rolagem lateral é defeito."
+  },
+  {
+   "n": 17,
+   "titulo": "Foco visível, teclado, leitor de tela",
+   "texto": "Modal com foco preso, Esc e retorno do foco; botão só de ícone com title e aria-label; contraste AA."
+  },
+  {
+   "n": 18,
+   "titulo": "Token, nunca hex",
+   "texto": "Toda cor, raio, sombra e fonte vem dos tokens --adm-*, escopados na classe .adm. Nada do painel vaza para a área pública."
+  },
+  {
+   "n": 19,
+   "titulo": "Peça do kit, nunca marcação solta",
+   "texto": "Use os componentes Adm*. Faltou uma peça? Crie-a no kit, com teste, e use-a."
+  },
+  {
+   "n": 20,
+   "titulo": "Texto de tela em português simples; código em inglês",
+   "texto": "Rótulos, mensagens e cabeçalhos em pt-BR, frases curtas, sem jargão. Identificadores, classes e comentários em inglês."
+  }
+ ],
+ "docs_padrao": [
+  {
+   "arquivo": "00-PRINCIPIOS.md",
+   "titulo": "Princípios"
+  },
+  {
+   "arquivo": "01-TOKENS.md",
+   "titulo": "Tokens"
+  },
+  {
+   "arquivo": "02-CASCA.md",
+   "titulo": "Casca (topo, menu, perfil)"
+  },
+  {
+   "arquivo": "03-LISTAGEM.md",
+   "titulo": "Listagem"
+  },
+  {
+   "arquivo": "04-MODAL-DE-DETALHE.md",
+   "titulo": "Modal de detalhe"
+  },
+  {
+   "arquivo": "05-FORMULARIO.md",
+   "titulo": "Formulário (criar e editar)"
+  },
+  {
+   "arquivo": "06-VOCABULARIO-VISUAL.md",
+   "titulo": "Vocabulário visual"
+  },
+  {
+   "arquivo": "07-GUIA-DE-TELA.md",
+   "titulo": "Guia de tela (o tutorial do topo)"
+  },
+  {
+   "arquivo": "08-CADASTROS-DECLARATIVOS.md",
+   "titulo": "Cadastros declarativos (o motor)"
+  },
+  {
+   "arquivo": "09-ACESSO-E-MENU.md",
+   "titulo": "Acesso, menu e os poderes do Admin"
+  },
+  {
+   "arquivo": "10-FEEDBACK-E-ESTADOS.md",
+   "titulo": "Feedback e estados"
+  },
+  {
+   "arquivo": "11-RESPONSIVO-E-ACESSIBILIDADE.md",
+   "titulo": "Responsivo e acessibilidade"
+  },
+  {
+   "arquivo": "12-PAINEL-E-AUDITORIA.md",
+   "titulo": "Painel inicial e auditoria"
+  },
+  {
+   "arquivo": "13-CONTRATO-COM-A-API.md",
+   "titulo": "Contrato com a API"
+  },
+  {
+   "arquivo": "14-PECAS-POR-FRAMEWORK.md",
+   "titulo": "Peças por framework"
+  },
+  {
+   "arquivo": "15-VERIFICACAO.md",
+   "titulo": "Verificação"
+  }
+ ],
+ "docs_arquitetura": [
+  "ARQUITETURA.md",
+  "BANCO.md",
+  "CODE_STYLE.md",
+  "COMUNICACAO.md",
+  "CONTAS_E_AUDITORIA.md",
+  "CORE.md",
+  "DADOS.md",
+  "FRONTEIRAS.md",
+  "IMPLEMENTACAO.md",
+  "MODULOS.md",
+  "PAINEL.md"
+ ],
+ "skills_front": [
+  "auditar-detalhe",
+  "guia-de-tela",
+  "identidade",
+  "nova-tela",
+  "novo-cadastro",
+  "revisao-visual"
+ ],
+ "skills_back": [
+  "dominio",
+  "nova-feature",
+  "nova-tabela",
+  "novo-modulo",
+  "novo-recurso-admin",
+  "prontuario",
+  "sync-docs"
+ ],
+ "numeros": {
+  "leis": 20,
+  "docs_padrao": 16,
+  "docs_arquitetura": 11,
+  "skills": 13,
+  "versoes": 3
+ }
+}

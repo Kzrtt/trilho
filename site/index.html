@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilho · a arquitetura é o trilho, a IA é o trem</title>
+<meta name="description" content="Trilho: arquivos orientadores (AGENTS.md, CLAUDE.md, documentos e skills) para agentes de código construírem sistemas com a mesma arquitetura e a mesma lógica visual, descrevendo só o negócio.">
+<meta property="og:title" content="Trilho · a arquitetura é o trilho, a IA é o trem">
+<meta property="og:description" content="Você descreve o negócio. O agente constrói no padrão: lista, modal, formulário, auditoria, contrato da API.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e1e1c">
+<link rel="icon" href="assets/favicon-v1.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/horas.css?v=9">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- trilho de progresso da leitura -->
+<div class="progresso" aria-hidden="true"><div class="progresso-trilho"></div><div class="progresso-trem" id="progTrem"><svg viewBox="0 0 40 20"><rect x="2" y="4" width="22" height="10" rx="2" fill="#c8643a"/><rect x="5" y="6" width="6" height="4" rx="1" fill="#f4efe5"/><rect x="24" y="7" width="12" height="7" rx="2" fill="#1f5e63"/><circle cx="8" cy="16" r="2.4" fill="#1e1e1c"/><circle cx="19" cy="16" r="2.4" fill="#1e1e1c"/><circle cx="31" cy="16" r="2.4" fill="#1e1e1c"/></svg></div></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#" aria-label="Trilho, início">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1e1e1c"/><path d="M10 6 L8 26 M22 6 L24 26" stroke="#d8cbb3" stroke-width="2.2" stroke-linecap="round"/><path d="M9 10h14M8.6 15h14.8M8.2 20h15.6" stroke="#c8643a" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <b>Trilho</b><span class="versao-pilula" id="versaoTopo">v1.2.0</span>
+  </a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#como">Como funciona</a>
+    <a href="#kit">O kit</a>
+    <a href="#dinamicas">Dinâmicas visuais</a>
+    <a href="#demo">Mini-sistema</a>
+    <a href="#versoes">Versões</a>
+  </nav>
+  <a class="btn btn-gh" href="https://github.com/Kzrtt/trilho" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</header>
+
+<main id="conteudo">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-tit">
+  <div class="ceu" aria-hidden="true"><div class="estrelas"></div><div class="lua"></div></div>
+  <div class="hero-texto">
+    <p class="selo"><span class="ponto-vivo"></span>Kit de contexto para agentes de código · <span id="versaoHero">v1.2.0</span></p>
+    <h1 id="hero-tit">A IA é o trem.<br><em>A arquitetura é o trilho.</em></h1>
+    <p class="hero-sub">Arquivos orientadores (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, documentos e skills) que fazem qualquer modelo construir sistemas com a <b>mesma arquitetura no servidor</b> e a <b>mesma lógica visual na tela</b>. Você descreve o negócio; o agente segue o trilho.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-cobre" href="#demo"><span>Experimentar o mini-sistema</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-claro" href="https://github.com/Kzrtt/trilho" target="_blank" rel="noopener">Ver o repositório</a>
+      <a class="btn btn-linha" href="https://github.com/Kzrtt/trilho/blob/main/manual/Manual-do-Trilho.pdf" target="_blank" rel="noopener">Manual em PDF</a>
+    </div>
+  </div>
+
+  <div class="cena" aria-label="Animação: uma locomotiva Trilho puxa vagões com os modelos de IA sobre o mesmo trilho">
+    <svg class="cena-svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gFarol" x1="0" x2="1"><stop offset="0" stop-color="#f4efe5" stop-opacity=".55"/><stop offset="1" stop-color="#f4efe5" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gGemini" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a8fe7"/><stop offset=".55" stop-color="#8f6fe0"/><stop offset="1" stop-color="#e3739a"/></linearGradient>
+        <pattern id="pDormente" width="46" height="40" patternUnits="userSpaceOnUse"><rect x="6" y="0" width="30" height="12" rx="2" fill="#5a4a3a"/></pattern>
+      </defs>
+      <!-- morros ao fundo (paralaxe lenta) -->
+      <g class="camada morros-longe"><path d="M0 300 Q150 230 300 290 T600 280 T900 270 T1200 285 T1500 260 T1800 290 T2100 270 T2400 288 T2700 265 T3200 290 V420 H0Z" fill="#2b2a26"/></g>
+      <g class="camada morros-perto"><path d="M0 330 Q120 290 260 325 T540 318 T820 300 T1100 322 T1380 305 T1660 326 T1940 302 T2220 324 T2500 306 T3200 320 V420 H0Z" fill="#35342f"/></g>
+      <!-- postes do telégrafo -->
+      <g class="camada postes" id="postes"></g>
+      <!-- trilho -->
+      <g class="leito">
+        <rect x="0" y="352" width="1600" height="68" fill="#2b2a26"/>
+        <g class="dormentes"><rect x="-46" y="356" width="3300" height="12" fill="url(#pDormente)"/></g>
+        <rect x="0" y="352" width="1600" height="5" rx="2" fill="#a39682"/>
+        <rect x="0" y="366" width="1600" height="3" fill="#7f7667" opacity=".7"/>
+      </g>
+      <!-- o trem -->
+      <g class="trem-entra"><g class="trem" id="trem"></g></g>
+    </svg>
+  </div>
+  <p class="cena-nota">Ícones estilizados; as marcas pertencem aos donos. O Trilho funciona com qualquer agente que leia <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</p>
+</section>
+
+<!-- ================= PROBLEMA ================= -->
+<section class="sec sec-papel" id="porque" aria-labelledby="porque-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec">Por que um trilho</p>
+    <h2 id="porque-tit">Sem trilho, cada agente <em>inventa</em> o sistema.</h2>
+  </div>
+  <div class="contraste">
+    <div class="contraste-lado sem">
+      <h3>Sem o Trilho</h3>
+      <ul>
+        <li>Cada tela nasce de um jeito: um modal aqui, uma página ali, edição dentro da tabela.</li>
+        <li>O agente pergunta de layout, escolhe cor, inventa status em texto solto.</li>
+        <li>ID cru na tela, exclusão de verdade, erro de validação que some num aviso.</li>
+        <li>O servidor cresce sem fronteira entre módulos, sem auditoria, sem relatório.</li>
+      </ul>
+    </div>
+    <div class="contraste-trilho" aria-hidden="true"><i></i><i></i></div>
+    <div class="contraste-lado com">
+      <h3>Com o Trilho</h3>
+      <ul>
+        <li><b>Lista → modal → edição</b> em todas as telas, com abas por relação.</li>
+        <li>O agente não pergunta de layout: a resposta está num documento do padrão.</li>
+        <li>Vocabulário em badges, vínculos em chips, nunca ID, exclusão lógica, foco no campo errado.</li>
+        <li>Módulos com fronteira executável, tudo auditado, cada entrega com relatório.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="sec" id="como" aria-labelledby="como-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec">Como funciona</p>
+    <h2 id="como-tit">Quatro estações, <em>uma viagem</em>.</h2>
+    <p class="sec-sub">O humano decide o negócio, modela o domínio e traduz regra em contrato. O resto o kit já decidiu.</p>
+  </div>
+  <div class="linha-estacoes" id="estacoes">
+    <div class="linha-trilho"><div class="linha-trem" id="linhaTrem"></div></div>
+    <ol>
+      <li><span class="estacao-n">1</span><b>Copie o kit</b><p><code>front/</code> e <code>back/</code> vão para os repositórios do projeto. O agente lê <code>AGENTS.md</code> e <code>CLAUDE.md</code> sozinho.</p></li>
+      <li><span class="estacao-n">2</span><b>Descreva o negócio</b><p>Em linguagem natural: quem usa, o que entra, que regra vale. A skill <code>prontuario</code> transforma isso nos documentos de domínio.</p></li>
+      <li><span class="estacao-n">3</span><b>O agente constrói no padrão</b><p>Módulo, tabela, Action, tela e cadastro saem pelas skills (<code>novo-modulo</code>, <code>novo-cadastro</code>, <code>nova-tela</code>), com testes de guarda.</p></li>
+      <li><span class="estacao-n">4</span><b>Você valida e evolui</b><p>Cada entrega vem com relatório e prints. Lição nova vira regra no documento do assunto, e o kit sobe de versão.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- ================= O KIT ================= -->
+<section class="sec sec-escura" id="kit" aria-labelledby="kit-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec claro">O que vem no kit</p>
+    <h2 id="kit-tit">Documentação que <em>manda</em> no agente.</h2>
+    <p class="sec-sub">Não é biblioteca de componentes: são as regras, as medidas e os contratos que qualquer modelo segue em qualquer framework.</p>
+  </div>
+  <div class="numeros" id="numeros">
+    <div><b data-conta="20" id="nLeis">20</b><span>leis do painel</span></div>
+    <div><b data-conta="16" id="nDocs">16</b><span>documentos do padrão visual</span></div>
+    <div><b data-conta="11" id="nArq">11</b><span>documentos de arquitetura</span></div>
+    <div><b data-conta="13" id="nSkills">13</b><span>skills de front e back</span></div>
+  </div>
+  <div class="kit-grade">
+    <div class="arvore">
+<pre><b>trilho/</b>
+├─ <b>front/</b>              <span>a interface, em qualquer framework</span>
+│  ├─ AGENTS.md          <span>as 20 leis</span>
+│  ├─ docs/padrao/       <span>00 princípios … 15 verificação</span>
+│  └─ .claude/skills/    <span id="arvSkF">identidade, nova-tela, …</span>
+├─ <b>back/</b>               <span>a API, Laravel modular</span>
+│  ├─ docs/arquitetura/  <span>módulos, painel, dados, contas</span>
+│  └─ .claude/skills/    <span id="arvSkB">prontuario, nova-feature, …</span>
+├─ <b>manual/</b>             <span>o Manual do Trilho (PDF)</span>
+├─ <b>site/</b>               <span>esta página</span>
+├─ COMO_USAR.md
+└─ PROMPTS.md</pre>
+    </div>
+    <div class="docs-lista" id="docsLista" aria-label="Documentos do padrão"></div>
+  </div>
+  <details class="leis" id="leisBox">
+    <summary><span>As 20 leis do painel</span><small>sempre valem, em toda tela</small></summary>
+    <ol class="leis-lista" id="leisLista"></ol>
+  </details>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- ================= DINÂMICAS ================= -->
+<section class="sec" id="dinamicas" aria-labelledby="din-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec">Dinâmicas visuais do harness</p>
+    <h2 id="din-tit">Cada vagão é uma <em>decisão</em> já tomada.</h2>
+    <p class="sec-sub">Tudo o que o agente aplica sem perguntar. Cada cartão aponta o documento do kit onde a regra mora.</p>
+  </div>
+  <div class="din-filtros" role="toolbar" aria-label="Filtrar dinâmicas">
+    <button class="din-f ativo" data-g="">Todas</button>
+    <button class="din-f" data-g="estrutura">Estrutura</button>
+    <button class="din-f" data-g="dado">Dado na tela</button>
+    <button class="din-f" data-g="acao">Ação e retorno</button>
+    <button class="din-f" data-g="base">Base</button>
+  </div>
+  <div class="din-grade" id="dinGrade"></div>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- ================= DEMO ================= -->
+<section class="sec sec-areia" id="demo" aria-labelledby="demo-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec">Feito no trilho</p>
+    <h2 id="demo-tit">Um sistema de verdade, <em>dentro da página</em>.</h2>
+    <p class="sec-sub"><b>Horas</b> acompanha as atividades complementares e as horas de extensão de um curso. Foi descrito só com o negócio e construído seguindo o kit: navegue, abra registros, cadastre com erro, arquive e restaure. Dados fictícios, guardados só no seu navegador.</p>
+  </div>
+  <div class="janela" id="janela">
+    <div class="janela-barra">
+      <span class="semaf"><i></i><i></i><i></i></span>
+      <div class="janela-url" id="janelaUrl" title="O estado da tela mora no endereço (lei 10)">horas.exemplo/#/painel</div>
+      <button class="janela-reset" id="janelaReset" title="Restaurar os dados de exemplo">Restaurar exemplo</button>
+    </div>
+    <div class="janela-corpo" id="horasApp"></div>
+  </div>
+  <ul class="demo-legenda">
+    <li><b>Lista → modal:</b> clique numa atividade.</li>
+    <li><b>Lei 15:</b> em Nova atividade, salve vazio e veja o foco cair no primeiro campo errado.</li>
+    <li><b>Lei 11:</b> arquive e restaure; nada se apaga.</li>
+    <li><b>Lei 16:</b> abra no celular: tabela vira cartões, menu vira gaveta.</li>
+  </ul>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- ================= VERSÕES ================= -->
+<section class="sec" id="versoes" aria-labelledby="ver-tit">
+  <div class="sec-cab">
+    <p class="rotulo-sec">Linha do tempo</p>
+    <h2 id="ver-tit">Cada lição vira uma <em>estação</em>.</h2>
+    <p class="sec-sub">O Trilho sobe de versão quando um projeto ensina algo novo. Versão maior: muda o jeito de trabalhar; menor: regra ou comportamento novo; correção: ajuste de texto.</p>
+  </div>
+  <ol class="linha-tempo" id="linhaTempo"></ol>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="final" aria-labelledby="final-tit">
+  <div class="final-in">
+    <h2 id="final-tit">Coloque o seu projeto <em>no trilho</em>.</h2>
+    <p>O repositório é público. Copie <code>front/</code> e <code>back/</code>, leia o <code>COMO_USAR.md</code> e peça a primeira tela.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-cobre" href="https://github.com/Kzrtt/trilho" target="_blank" rel="noopener"><span>Abrir no GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-claro" href="https://github.com/Kzrtt/trilho/blob/main/COMO_USAR.md" target="_blank" rel="noopener">Como usar</a>
+      <a class="btn btn-linha" href="https://github.com/Kzrtt/trilho/blob/main/PROMPTS.md" target="_blank" rel="noopener">Exemplos de pedidos</a>
+    </div>
+    <pre class="clone"><span>$</span> git clone https://github.com/Kzrtt/trilho.git<button class="copiar" data-copiar="git clone https://github.com/Kzrtt/trilho.git" title="Copiar">Copiar</button></pre>
+  </div>
+  <div class="final-trilho" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div><b>Trilho</b> <span id="versaoRodape">v1.2.0</span> · feito por Kurt Pohling · base: <a href="https://github.com/Kzrtt/laravel-modular-template" target="_blank" rel="noopener">laravel-modular-template</a></div>
+  <div>O código desta página está no mesmo repositório, em <a href="https://github.com/Kzrtt/trilho/tree/main/site" target="_blank" rel="noopener"><code>site/</code></a>.</div>
+</footer>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<script src="assets/site.js?v=9"></script>
+<script src="assets/horas.js?v=9"></script>
+</body>
+</html>
