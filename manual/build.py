@@ -413,6 +413,7 @@ add(f'''<section class="page-flow">
 {chapter('4.2', 'As skills da interface', 'Cada skill é um roteiro que o agente segue do começo ao fim.', 'wand-sparkles')}
 {cards([
     ('palette', '/identidade', 'A primeira de um projeto. Entrevista curta (nome, logo, duas cores, níveis, menu), gera as variáveis de cor, monta a casca e pede o aceite da paleta.'),
+    ('sparkles', '/marca-e-movimento', '<b>Nova.</b> Logo depois da identidade: a metáfora do produto vira um emblema animado, o login ganha duas zonas, nasce a página pública, o emblema vai ao fundo do painel e entram as animações.'),
     ('table-2', '/novo-cadastro', 'Tabela com lista, detalhe e formulário. Sai um arquivo de configuração: todas as colunas no detalhe, todas as editáveis no formulário, uma aba por relação.'),
     ('workflow', '/nova-tela', 'Tela com comportamento próprio: fila, quadro, assistente. Primeiro procura se já existe uma tela do assunto para estender.'),
     ('list-checks', '/auditar-detalhe', 'Compara banco, API e tela. Encaixa cada campo que falta na seção existente e varre a interface atrás de identificadores.'),
@@ -437,6 +438,7 @@ add(f'''<section class="page-flow">
     ['Um dado a mais num registro', '<code>/nova-feature</code>', 'o campo entra na seção existente'],
     ['Falta um dado no modal; apareceu um código', 'devolver o campo e o nome', '<code>/auditar-detalhe</code>'],
     ['Uma regra que mudou', '<code>/nova-feature</code>', 'o guia de tela muda junto'],
+    ['Login, página pública, animações', '—', '<code>/marca-e-movimento</code>'],
     ['Conferir antes de mostrar a alguém', '<code>/sync-docs</code>', '<code>/revisao-visual</code>'],
 ])}
 </section>''')

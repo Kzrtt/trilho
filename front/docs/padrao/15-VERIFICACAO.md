@@ -47,6 +47,13 @@ relato final diz o que foi conferido.
 - [ ] 390×844: sem rolagem lateral, com e sem modal (varredura §4).
 - [ ] Tabela em cartões; abas e passos quebram de linha; gaveta pela esquerda.
 - [ ] Modal rolado até o fim: as abas continuam no lugar e nenhuma barra de rolagem nasce ao lado delas.
+
+### Marca e movimento (doc 16)
+- [ ] Entrada, página pública e duas telas do painel capturadas em 1440×900 e 390×844.
+- [ ] Nenhum texto escuro sobre a noite ou sobre a cor da marca.
+- [ ] O emblema mostra algo do domínio; nenhum enfeite sem significado; nenhuma metáfora de outro produto.
+- [ ] Emblema do fundo atrás de cartões opacos, sem cobrir texto; menu do perfil abre por cima de tudo.
+- [ ] Com "reduzir movimento": nada anda, nada fica invisível, números no valor final.
 - [ ] Teclado: chega em tudo, foco visível, modal prende o foco.
 - [ ] Verificador automático de acessibilidade (axe) sem violação nova.
 

@@ -26,7 +26,7 @@ teste, e não dentro da tela.
 | `AdmTable` (+ `AdmRow`, `AdmCell`) | tabela em cartão; vira cartões no celular; célula pelo vocabulário visual | 03 |
 | `AdmPaginator` | "Mostrar", "x-y de n", janela de páginas | 03 |
 | `Timeline` | etapas com contagem; clicável como filtro | 03, 07 |
-| `AdmDetailModal` | a caixa: ficha, ações, abas, corpo | 04 |
+| `AdmDetailModal` | a caixa: ficha, ações, abas (prop `tabs`, fora da rolagem), corpo | 04 |
 | `AdmDetailSection` / `AdmDetailField` / `AdmValue` | seção de leitura e campo desenhado pelo vocabulário | 04 |
 | `AdmTabs` | abas que quebram de linha | 04 |
 | `AdmRelatedTable` | aba de relação: lista filtrada pelo registro aberto; a linha expande no lugar | 04 |
@@ -45,6 +45,12 @@ teste, e não dentro da tela.
 | `AdmScreenGuide` / `ScreenGuide` | o guia de tela | 07 |
 | `FeedbackService` / `feedback` | confirm, success, error | 10 |
 | `CountUp` | número que conta ao entrar na tela | 12 |
+| `BrandMark` | logo com a parte viva (anda; acelera no hover) | 16 |
+| `Emblem` | o desenho da metáfora do produto na entrada e na landing | 16 |
+| `PanelEmblem` | o emblema apagado no fundo da casca, movimento só em CSS | 16 |
+| `useReveal` / `[data-revela]` | revela a seção uma vez ao entrar na tela | 16 |
+| `AuthFrame` | moldura das telas públicas em duas zonas | 16 |
+| `Landing` | a página pública | 16 |
 
 ## 2. Lógica (sem interface)
 

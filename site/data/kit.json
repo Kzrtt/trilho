@@ -1,5 +1,5 @@
 {
- "versao": "1.2.1",
+ "versao": "1.3.0",
  "leis": [
   {
    "n": 1,
@@ -166,6 +166,10 @@
   {
    "arquivo": "15-VERIFICACAO.md",
    "titulo": "Verificação"
+  },
+  {
+   "arquivo": "16-MARCA-E-MOVIMENTO.md",
+   "titulo": "Marca e movimento"
   }
  ],
  "docs_arquitetura": [
@@ -185,6 +189,7 @@
   "auditar-detalhe",
   "guia-de-tela",
   "identidade",
+  "marca-e-movimento",
   "nova-tela",
   "novo-cadastro",
   "revisao-visual"
@@ -200,9 +205,9 @@
  ],
  "numeros": {
   "leis": 20,
-  "docs_padrao": 16,
+  "docs_padrao": 17,
   "docs_arquitetura": 11,
-  "skills": 13,
-  "versoes": 4
+  "skills": 14,
+  "versoes": 5
  }
 }

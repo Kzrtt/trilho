@@ -32,6 +32,7 @@
     smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
     palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
     timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
   };
   const svg = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ''}</svg>`;
@@ -117,6 +118,7 @@
       ['smartphone', 'Celular só rola na vertical', 'Tabela vira cartões, abas quebram de linha, menu vira gaveta.', ['Rolagem lateral é defeito; alvos de toque de 44px.'], ['11-RESPONSIVO-E-ACESSIBILIDADE.md']],
       ['palette', 'Tokens', 'Toda cor, raio e fonte vem de tokens escopados no painel. Um botão primário por tela.', ['Neutros quentes entre charcoal e areia; sem faixa colorida lateral, sem sombra em menu.'], ['01-TOKENS.md', '00-PRINCIPIOS.md']],
       ['timer', 'Movimento com função', 'Animação curta e que explica: entrada do modal, abrir seção, números que contam.', ['Tudo desliga com prefers-reduced-motion.'], ['01-TOKENS.md']],
+      ['clock', 'Marca e movimento', 'A metáfora do produto vira um emblema que mostra algo do domínio: no login em duas zonas, na página pública e apagado no fundo do painel.', ['Topo com brilho lento, telas que sobem em sequência, barras que enchem; nada de gradiente, brilho ou emoji.'], ['16-MARCA-E-MOVIMENTO.md'], '1.3'],
       ['plug', 'Contrato com a API', 'Front e back falam o mesmo envelope: lista paginada, detalhe completo, rótulos no lugar de ID, 422 por campo.', [], ['13-CONTRATO-COM-A-API.md', 'back/docs/arquitetura/PAINEL.md']],
     ]],
   ];

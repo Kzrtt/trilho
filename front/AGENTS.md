@@ -35,6 +35,7 @@ Pergunte só o que é decisão de produto (o que o sistema faz, quem pode, com q
 | O que a API precisa devolver | [`13-CONTRATO-COM-A-API.md`](docs/padrao/13-CONTRATO-COM-A-API.md) |
 | Nomes das peças em Angular e em React | [`14-PECAS-POR-FRAMEWORK.md`](docs/padrao/14-PECAS-POR-FRAMEWORK.md) |
 | Conferir antes de entregar | [`15-VERIFICACAO.md`](docs/padrao/15-VERIFICACAO.md) |
+| Login, página pública, emblema no fundo, animações | [`16-MARCA-E-MOVIMENTO.md`](docs/padrao/16-MARCA-E-MOVIMENTO.md) |
 
 ## As 20 leis do painel
 
@@ -108,6 +109,7 @@ Cada lei tem o motivo. Quando duas parecerem colidir, vale a de número menor.
 | Skill | Quando usar |
 | --- | --- |
 | `/identidade` | Primeira coisa num projeto: nome, logo, as duas cores de realce, fontes, níveis de acesso, menu. Gera os tokens e preenche a "Visão do projeto" |
+| `/marca-e-movimento` | Logo depois de `/identidade`: metáfora do produto, emblema animado, entrada em duas zonas, página pública, emblema no fundo do painel e o conjunto de animações |
 | `/novo-cadastro` | Tabela com lista + detalhe + formulário simples: cria a configuração declarativa |
 | `/nova-tela` | Tela com comportamento próprio (fila, quadro, editor), montada com as peças do kit |
 | `/auditar-detalhe` | Conferir banco → API → modal: todo campo aparece, nenhum ID, tudo editável |
@@ -133,3 +135,5 @@ Cada lei tem o motivo. Quando duas parecerem colidir, vale a de número menor.
 - Paginar, buscar ou ordenar no navegador uma lista que cresce.
 - Largura fixa, `overflow-x: auto` em abas, sombra em item de menu, faixa lateral colorida.
 - Declarar pronto sem ter olhado as capturas.
+- Texto escuro sobre fundo de cor (a noite da entrada, a cor da marca); animação sem
+  desligamento de movimento reduzido; enfeite sem significado (gradiente, brilho, emoji).

@@ -59,6 +59,8 @@ Não pergunte nada sobre layout.
 - A página de demonstração do kit (botões, badges, chips, alertas, tabela, modal,
   formulário) com a paleta nova: nada ilegível, nenhum realce confundido com estado.
 - Mostre as capturas ao dono e peça o aceite da paleta **antes** de escrever telas.
+- Aceita a paleta, rode `/marca-e-movimento`: entrada, página pública, emblema e animações
+  saem junto com a identidade, não no fim do projeto.
 
 ## Regras
 

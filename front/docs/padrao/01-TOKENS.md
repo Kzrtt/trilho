@@ -185,7 +185,9 @@ Pode trocar a família. **Não troque a escala**: 11–14px na interface, 18–2
 Leve e com função: entrada do modal (`opacity` + `translateY(6px)`, 160ms), abrir seção do
 menu (180ms), pulso do ponto do item atual, traço do título que se desenha, números que
 contam ao entrar na tela. **Toda** animação tem o desligamento em
-`@media (prefers-reduced-motion: reduce)`.
+`@media (prefers-reduced-motion: reduce)`. O conjunto completo (topo, entrada da tela,
+barras, emblema no fundo) e a paleta noturna da entrada e da página pública estão em
+[`16-MARCA-E-MOVIMENTO.md`](16-MARCA-E-MOVIMENTO.md).
 
 ## 6. Proibido
 

@@ -22,6 +22,7 @@ cada peça em Angular e em React está em [`14-PECAS-POR-FRAMEWORK.md`](14-PECAS
 | 13 | [CONTRATO-COM-A-API](13-CONTRATO-COM-A-API.md) | o que o front espera do back |
 | 14 | [PECAS-POR-FRAMEWORK](14-PECAS-POR-FRAMEWORK.md) | o kit de componentes e onde cada coisa mora |
 | 15 | [VERIFICACAO](15-VERIFICACAO.md) | a lista de conferência e as varreduras automáticas |
+| 16 | [MARCA-E-MOVIMENTO](16-MARCA-E-MOVIMENTO.md) | a metáfora do produto, a entrada, a página pública, o emblema no fundo e as animações |
 
 ## De onde veio
 

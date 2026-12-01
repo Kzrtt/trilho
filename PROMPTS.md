@@ -75,3 +75,14 @@ O padrão existe para que o pedido fale só de negócio. Exemplos reais de como 
 "em modal", "com paginação", "com badge", "com busca", "responsivo", "com confirmação",
 "em português", "sem mostrar o ID", "com aba para os relacionados", "editável pelo admin".
 Tudo isso é lei do padrão.
+
+## Cara própria (login, landing, animações)
+
+> O sistema está sem graça. Quero um login mais bonito, uma página de apresentação e umas
+> animações leves, no estilo do Fibro+.
+
+- Interface: `/marca-e-movimento` (doc `16-MARCA-E-MOVIMENTO.md`).
+- Sai: a metáfora do produto escolhida (e confirmada se houver dúvida), um emblema que
+  mostra algo do domínio, login em duas zonas com título em fonte de exibição, página
+  pública na raiz, o emblema apagado no fundo do painel e o conjunto de movimento do
+  painel, tudo parado com "reduzir movimento".

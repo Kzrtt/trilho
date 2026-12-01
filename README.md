@@ -26,9 +26,9 @@ back/     arquivos do repositório da API (Laravel modular)
 
 front/    arquivos do repositório da interface (qualquer framework)
   AGENTS.md · CLAUDE.md
-  docs/padrao/          16 documentos: o padrão visual e de comportamento
-  .claude/skills/       identidade, novo-cadastro, nova-tela, auditar-detalhe,
-                        guia-de-tela, revisao-visual
+  docs/padrao/          17 documentos: o padrão visual e de comportamento
+  .claude/skills/       identidade, marca-e-movimento, novo-cadastro, nova-tela,
+                        auditar-detalhe, guia-de-tela, revisao-visual
 
 manual/   o manual em PDF (como funciona e como os sistemas saem) e o que o gera
 site/     a landing (trilho.psyches-archive.com.br) e a linha do tempo das versões (site/data/versoes.json)

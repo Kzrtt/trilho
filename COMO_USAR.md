@@ -40,6 +40,7 @@ comandos, convenções do framework) e acrescente o conteúdo do kit.
 | 1 | API | `/prontuario` e responde à entrevista | documentos de domínio, glossário, níveis de acesso, módulos, projeto renomeado |
 | 2 | API | descreve as tabelas e regras; `/nova-feature` | módulos, tabelas (`/nova-tabela`), recursos do painel (`/novo-recurso-admin`), relatórios com "Para o front" |
 | 3 | Interface | `/identidade` | tokens com as duas cores de realce, casca, menu, níveis |
+| 3b | Interface | `/marca-e-movimento` | metáfora do produto, emblema animado, login em duas zonas, página pública, emblema no fundo do painel, animações |
 | 4 | Interface | "crie o cadastro de X" → `/novo-cadastro` | lista + modal com abas + formulário |
 | 5 | Interface | "crie a fila de aprovação de Y" → `/nova-tela` + `/guia-de-tela` | tela de fluxo com guia no topo |
 | 6 | Interface | `/revisao-visual` | capturas, varreduras, relato |
