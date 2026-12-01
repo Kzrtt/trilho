@@ -2,6 +2,23 @@
   "_como_usar": "Uma entrada por versão, a mais nova primeiro. Ao subir uma versão do Trilho: acrescente aqui (versao, data, titulo, resumo, mudancas, arquivos, commit), rode `python3 site/gerar.py` (atualiza os números do kit) e faça o commit junto com a mudança. A landing mostra esta lista na linha do tempo.",
   "versoes": [
     {
+      "versao": "1.2.1",
+      "data": "2026-12-01",
+      "titulo": "Abas do modal nunca rolam",
+      "tipo": "correção",
+      "resumo": "As abas do modal de detalhe ficam fora da área que rola e a faixa de abas não tem overflow, com um verificador no build que impede a volta.",
+      "mudancas": [
+        "Modal de detalhe (§4): a peça recebe as abas num lugar próprio (prop/slot tabs), entre a cabeça e o corpo; só o corpo rola.",
+        "Faixa de abas e passos do guia sem overflow auto/scroll (com o margin-bottom -1px das abas, qualquer overflow cria uma barra de rolagem dentro do modal).",
+        "Verificação: modal rolado até o fim, as abas continuam no lugar e nenhuma barra nasce ao lado delas."
+      ],
+      "arquivos": [
+        "front/docs/padrao/04-MODAL-DE-DETALHE.md",
+        "front/docs/padrao/15-VERIFICACAO.md"
+      ],
+      "commit": ""
+    },
+    {
       "versao": "1.2.0",
       "data": "2026-11-27",
       "titulo": "Erro de validação leva ao campo",
@@ -15,7 +32,15 @@
         "Peça nova no kit: focusFirstInvalid / applyServerErrors, chamada por todo envio.",
         "Lei 3 atualizada para a linha que expande no próprio lugar (v1.1)."
       ],
-      "arquivos": ["front/AGENTS.md", "front/docs/padrao/05-FORMULARIO.md", "front/docs/padrao/10-FEEDBACK-E-ESTADOS.md", "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md", "front/docs/padrao/15-VERIFICACAO.md", "front/.claude/skills/novo-cadastro", "front/.claude/skills/revisao-visual"],
+      "arquivos": [
+        "front/AGENTS.md",
+        "front/docs/padrao/05-FORMULARIO.md",
+        "front/docs/padrao/10-FEEDBACK-E-ESTADOS.md",
+        "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md",
+        "front/docs/padrao/15-VERIFICACAO.md",
+        "front/.claude/skills/novo-cadastro",
+        "front/.claude/skills/revisao-visual"
+      ],
       "origem": "Fibro+: formulários que marcavam o erro e deixavam o foco no botão.",
       "commit": "2bb6182"
     },
@@ -31,7 +56,13 @@
         "Peça nova no kit: a linha expansível da tabela de relação.",
         "Lista de verificação e manual atualizados, com a tela nova."
       ],
-      "arquivos": ["front/docs/padrao/00-PRINCIPIOS.md", "front/docs/padrao/04-MODAL-DE-DETALHE.md", "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md", "front/docs/padrao/15-VERIFICACAO.md", "manual/Manual-do-Trilho.pdf"],
+      "arquivos": [
+        "front/docs/padrao/00-PRINCIPIOS.md",
+        "front/docs/padrao/04-MODAL-DE-DETALHE.md",
+        "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md",
+        "front/docs/padrao/15-VERIFICACAO.md",
+        "manual/Manual-do-Trilho.pdf"
+      ],
       "origem": "Fibro+: equipe que perdia o lugar ao sair do paciente para ver um credenciamento.",
       "commit": "3763293"
     },
@@ -47,7 +78,13 @@
         "Manual do Trilho em PDF, com telas do Fibro+ e do Urban Pass.",
         "COMO_USAR.md e PROMPTS.md: instalação e exemplos de pedidos."
       ],
-      "arquivos": ["front/", "back/", "manual/", "COMO_USAR.md", "PROMPTS.md"],
+      "arquivos": [
+        "front/",
+        "back/",
+        "manual/",
+        "COMO_USAR.md",
+        "PROMPTS.md"
+      ],
       "origem": "Fibro+ (Angular) e Urban Pass (React), sobre o template Laravel modular.",
       "commit": "61eb12d"
     }

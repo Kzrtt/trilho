@@ -63,6 +63,13 @@ como") ficam aqui, à direita das demais.
   e abas próprias do domínio.
 - A aba ativa vai para a URL (`?aba=`). Abrir outro registro volta para "Dados".
 - Aba que o nível não pode ver **não aparece** (a permissão é a da lista relacionada).
+- **As abas não ficam dentro do corpo.** A peça do modal recebe as abas num lugar próprio (prop/slot
+  `tabs`) e as desenha entre a cabeça e o corpo; só o corpo rola. Abas passadas como filhas do corpo
+  sobem junto com o conteúdo e a barra de rolagem aparece ao lado delas.
+- A faixa de abas não tem `overflow` (nem `auto`, nem `scroll`): com o `margin-bottom: -1px` das abas,
+  qualquer `overflow` cria uma barra de rolagem de 1px dentro do modal. Quebre de linha (`flex-wrap`).
+  Um verificador no build impede a volta: falha se um seletor de abas ou de passos do guia tiver
+  `overflow: auto|scroll` ou se as abas forem filhas do corpo do modal.
 
 ### Aba de relação
 

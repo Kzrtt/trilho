@@ -1,5 +1,5 @@
 {
- "versao": "1.2.0",
+ "versao": "1.2.1",
  "leis": [
   {
    "n": 1,
@@ -203,6 +203,6 @@
   "docs_padrao": 16,
   "docs_arquitetura": 11,
   "skills": 13,
-  "versoes": 3
+  "versoes": 4
  }
 }

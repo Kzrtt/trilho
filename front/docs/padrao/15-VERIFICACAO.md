@@ -46,6 +46,7 @@ relato final diz o que foi conferido.
 ### Celular e acessibilidade
 - [ ] 390×844: sem rolagem lateral, com e sem modal (varredura §4).
 - [ ] Tabela em cartões; abas e passos quebram de linha; gaveta pela esquerda.
+- [ ] Modal rolado até o fim: as abas continuam no lugar e nenhuma barra de rolagem nasce ao lado delas.
 - [ ] Teclado: chega em tudo, foco visível, modal prende o foco.
 - [ ] Verificador automático de acessibilidade (axe) sem violação nova.
 
