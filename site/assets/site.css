@@ -242,3 +242,21 @@ h1, h2, h3 { font-family: var(--f-tit); font-weight: 700; margin: 0; }
 .ao-topo.on { opacity: 1; transform: none; pointer-events: auto; }
 .ao-topo:hover { background: var(--a1); color: var(--paper); }
 @media (max-width: 620px) { .ao-topo { right: 14px; bottom: 14px; width: 44px; height: 44px; } }
+
+/* Selo "Feito com Trilho" (doc 16 §10): o mesmo de todos os projetos do kit. */
+.trilho-selo { display: inline-flex; flex: none; align-items: center; gap: .55rem; padding: .3rem .85rem .3rem .3rem; border: 1px solid rgba(216,203,179,.28); border-radius: 999px; background: #1e1e1c; color: #fbf9f4; line-height: 1.1; text-decoration: none; transition: border-color .2s; }
+.trilho-selo:hover { border-color: #d8cbb3; }
+.trilho-selo:focus-visible { outline: 2px solid #8fc3c7; outline-offset: 3px; }
+.trilho-selo-icone { display: inline-flex; width: 1.75rem; height: 1.75rem; padding: .32rem; border-radius: 999px; background: #d8cbb3; color: #1e1e1c; }
+.trilho-selo-icone svg { width: 100%; height: 100%; }
+.trilho-selo-texto { display: grid; }
+.trilho-selo-texto small { color: #b8ad98; font: 600 .6rem/1.1 var(--f-txt); letter-spacing: .14em; text-transform: uppercase; }
+.trilho-selo-texto strong { color: #fbf9f4; font: 700 .95rem/1.1 var(--f-tit); }
+.capa-rodape { align-items: center; }
+.capa-rodape a.trilho-selo { color: #fbf9f4; }
+.selo-bloco { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 22px 0; padding: 14px 16px; border: 1px solid var(--linha-esc); border-radius: 12px; }
+.selo-bloco p { flex: 1 1 260px; margin: 0; font-size: 14px; color: var(--sand); }
+.selo-bloco code { background: rgba(216,203,179,.14); color: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .trilho-selo { transition: none; } }
+.selo-bloco { max-width: 560px; }
+.selo-bloco code { white-space: nowrap; }

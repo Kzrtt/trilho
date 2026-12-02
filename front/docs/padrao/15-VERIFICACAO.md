@@ -54,11 +54,12 @@ relato final diz o que foi conferido.
 - [ ] O emblema mostra algo do domínio; nenhum enfeite sem significado; nenhuma metáfora de outro produto.
 - [ ] Emblema do fundo atrás de cartões opacos, sem cobrir texto; menu do perfil abre por cima de tudo.
 - [ ] Com "reduzir movimento": nada anda, nada fica invisível, números no valor final.
+- [ ] Selo "Feito com Trilho" (doc 16 §10) no rodapé da casca e da página pública, nas cores do Trilho, levando ao site; rodapé sem rolagem lateral em 390 px.
 - [ ] Teclado: chega em tudo, foco visível, modal prende o foco.
 - [ ] Verificador automático de acessibilidade (axe) sem violação nova.
 
 ### Código
-- [ ] Só tokens (`grep -nE "#[0-9a-fA-F]{3,8}\b"` nos estilos tocados não acha cor solta).
+- [ ] Só tokens (`grep -nE "#[0-9a-fA-F]{3,8}\b"` nos estilos tocados não acha cor solta). A exceção é o bloco `.trilho-selo`, que usa as cores fixas do Trilho.
 - [ ] Só peças do kit; nada de `alert`/`confirm` (`grep -rn "window\.\(alert\|confirm\)"`).
 - [ ] Sem célula crua (`grep -rn "<td[^>]*>{{"` nas telas à mão).
 - [ ] Verificação de tipos, testes e **build de produção** verdes, nesta ordem, encadeados com `&&`.

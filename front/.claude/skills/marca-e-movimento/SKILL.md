@@ -1,6 +1,6 @@
 ---
 name: marca-e-movimento
-description: Dá cara própria ao sistema seguindo docs/padrao/16-MARCA-E-MOVIMENTO.md - escolhe a metáfora do produto, desenha o emblema animado, monta a entrada (login, cadastro, senha) em duas zonas, a página pública, o emblema no fundo do painel e o conjunto de animações do painel, com movimento reduzido. Use logo depois de /identidade, ou quando o dono pedir login "mais bonito", landing, animações, ou disser que o sistema está "sem graça".
+description: Dá cara própria ao sistema seguindo docs/padrao/16-MARCA-E-MOVIMENTO.md - escolhe a metáfora do produto, desenha o emblema animado, monta a entrada (login, cadastro, senha) em duas zonas, a página pública, o emblema no fundo do painel, o conjunto de animações do painel e o selo "Feito com Trilho" nos rodapés, com movimento reduzido. Use logo depois de /identidade, ou quando o dono pedir login "mais bonito", landing, animações, ou disser que o sistema está "sem graça".
 ---
 
 # Marca e movimento
@@ -27,11 +27,12 @@ palavras. Nunca use trem/trilho (é do kit) nem misture metáforas.
 | --- | --- |
 | `BrandMark` | o logo; a parte viva anda e acelera no hover |
 | `Emblem` | o desenho grande da entrada e da landing (SVG, hora real ou estado real, partes que se desenham uma vez) |
-| `PanelEmblem` | o mesmo desenho, apagado, no fundo da casca; movimento só em CSS (atraso negativo) |
+| `PanelEmblem` | o mesmo desenho, pequeno e nítido no pé da coluna do menu, atrás de tudo; movimento só em CSS (atraso negativo) |
 | `CountUp` | número que conta até o valor na primeira vez |
 | `useReveal` | marca `visivel` em `[data-revela]` quando entra na tela (uma vez) |
 | `AuthFrame` | a moldura das telas públicas (doc 16 §4) |
 | `Landing` | a página pública (doc 16 §5) |
+| `TrilhoBadge` | o selo "Feito com Trilho" (doc 16 §10), copiado como está |
 
 ## Passo 3 — Montar
 
@@ -43,6 +44,8 @@ palavras. Nunca use trem/trilho (é do kit) nem misture metáforas.
 5. `PanelEmblem` como primeiro filho da casca; palco a 86% de opacidade; cartões opacos.
 6. O conjunto de movimento do painel (doc 16 §7) num arquivo de estilo próprio, com o
    bloco de movimento reduzido no fim.
+7. Selo "Feito com Trilho" (doc 16 §10) no rodapé da casca e no rodapé da página pública:
+   marcação e estilo copiados do doc, sem trocar cor, texto ou ícone.
 
 ## Passo 4 — Conferir
 
@@ -52,6 +55,7 @@ palavras. Nunca use trem/trilho (é do kit) nem misture metáforas.
   - rótulos do emblema inteiros, sem encostar na borda no celular;
   - emblema do fundo sem passar por cima de texto;
   - menu do perfil abre por cima de tudo;
+  - selo "Feito com Trilho" nos dois rodapés, inteiro no celular;
   - sem rolagem lateral.
 - Ligue "reduzir movimento" no sistema (ou emule): nada anda, nada fica invisível.
 - Mostre as capturas ao dono antes de seguir.

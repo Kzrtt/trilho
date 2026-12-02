@@ -92,11 +92,13 @@ Ordem das seções (alternando noite e papel):
 
 ## 6. O emblema no fundo do painel
 
-Na área logada, o emblema aparece grande e apagado **atrás de tudo**:
+Na área logada, o emblema aparece **pequeno e nítido atrás de tudo**, no pé da coluna do menu:
 
-- `position: fixed`, canto inferior direito, saindo da tela (~90 vmin), `z-index: -1` dentro
-  da casca (que tem `isolation: isolate`), `pointer-events: none`, `aria-hidden`.
-- Traço na cor da marca com opacidade 0,14 a 0,28. O palco fica levemente translúcido
+- `position: fixed`, canto inferior esquerdo, do tamanho da coluna do menu
+  (`width: min(30vmin, 14rem)`, `left: clamp(1rem, 2.5vw, 2rem)`), `z-index: -1` dentro da
+  casca (que tem `isolation: isolate`), `pointer-events: none`, `aria-hidden`.
+- Traço na cor da marca com opacidade 0,35 a 0,7: tem de dar para reconhecer o desenho.
+  Grande e apagado (~90 vmin a 0,15) vira ruído; o dono não entendeu que era um relógio. O palco fica levemente translúcido
   (`rgba(255,255,255,.86)`) para o emblema aparecer de leve; **cartões, tabelas e menu
   continuam opacos**, então nenhum texto fica sobre o desenho.
 - Movimento **sem JS**: cada parte viva é uma animação CSS infinita com atraso negativo
@@ -131,10 +133,61 @@ Pegadinhas que já custaram retrabalho:
 - Animação que se repete chamando atenção no painel (o único movimento contínuo é o do
   emblema e o brilho lento do topo).
 - Texto escuro sobre a noite ou sobre a cor da marca.
-- Metáfora de outro produto (trem e trilho fora do material do Trilho).
+- Metáfora de outro produto (trem e trilho fora do material do Trilho). A única exceção é o
+  ícone do trilho dentro do selo "Feito com Trilho" (§10).
 
 ## 9. Movimento reduzido
 
 Tudo acima tem o desligamento em `@media (prefers-reduced-motion: reduce)`: animações
 param, transições somem, conteúdo que entraria "subindo" já aparece no lugar, contagens
 mostram o valor final e o emblema fica parado na hora em que a tela abriu.
+
+## 10. Selo "Feito com Trilho"
+
+Todo projeto feito com o kit leva o selo no **rodapé da área logada** (a casca do painel) e no
+**rodapé da página pública**. Ele não entra no login, em modal nem em impressão.
+
+- O selo fica na identidade do **Trilho**, não na do produto: carvão `#1e1e1c`, areia
+  `#d8cbb3`, papel `#fbf9f4`, texto apagado `#b8ad98`, foco `#8fc3c7`, Fraunces no nome.
+  As cores são fixas: o mesmo selo funciona sobre fundo claro (painel) e escuro (página pública).
+- O ícone é o trilho de trem (o mesmo do site e do favicon), num círculo de areia.
+- É um link para `https://trilho.psyches-archive.com.br`, abrindo em nova aba, com
+  `aria-label="Feito com Trilho (abre o site do Trilho)"`.
+- No rodapé, o texto do produto fica à esquerda e o selo à direita; o rodapé quebra linha
+  (`flex-wrap`) e não pode criar rolagem lateral em 390 px.
+- Movimento: só a cor da borda no hover; com movimento reduzido, nem isso.
+- Não mude cores, texto ou ícone para "combinar" com o produto. Não ponha sombra nem brilho.
+
+Marcação (o mesmo em qualquer framework; no React vira o componente `TrilhoBadge`):
+
+```html
+<a class="trilho-selo" href="https://trilho.psyches-archive.com.br" target="_blank" rel="noopener"
+   aria-label="Feito com Trilho (abre o site do Trilho)">
+  <span class="trilho-selo-icone" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M2 17 17 2"/><path d="m2 14 8 8"/><path d="m5 11 8 8"/><path d="m8 8 8 8"/>
+      <path d="m11 5 8 8"/><path d="m14 2 8 8"/><path d="M7 22 22 7"/>
+    </svg>
+  </span>
+  <span class="trilho-selo-texto"><small>Feito com</small><strong>Trilho</strong></span>
+</a>
+```
+
+```css
+.trilho-selo { display: inline-flex; flex: none; align-items: center; gap: .55rem;
+  padding: .3rem .85rem .3rem .3rem; border: 1px solid rgba(216,203,179,.28); border-radius: 999px;
+  background: #1e1e1c; color: #fbf9f4; line-height: 1.1; text-decoration: none; transition: border-color .2s; }
+.trilho-selo:hover { border-color: #d8cbb3; }
+.trilho-selo:focus-visible { outline: 2px solid #8fc3c7; outline-offset: 3px; }
+.trilho-selo-icone { display: inline-flex; width: 1.75rem; height: 1.75rem; padding: .32rem;
+  border-radius: 999px; background: #d8cbb3; color: #1e1e1c; }
+.trilho-selo-icone svg { width: 100%; height: 100%; }
+.trilho-selo-texto { display: grid; }
+.trilho-selo-texto small { color: #b8ad98; font: 600 .6rem/1.1 'Nunito Sans', system-ui, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; }
+.trilho-selo-texto strong { color: #fbf9f4; font: 700 .95rem/1.1 'Fraunces', Georgia, serif; }
+@media (prefers-reduced-motion: reduce) { .trilho-selo { transition: none; } }
+@media print { .trilho-selo { display: none; } }
+```
+
+O mesmo arquivo do ícone está em `front/assets/trilho-icone.svg`.

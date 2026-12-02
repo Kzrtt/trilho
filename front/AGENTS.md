@@ -35,7 +35,7 @@ Pergunte só o que é decisão de produto (o que o sistema faz, quem pode, com q
 | O que a API precisa devolver | [`13-CONTRATO-COM-A-API.md`](docs/padrao/13-CONTRATO-COM-A-API.md) |
 | Nomes das peças em Angular e em React | [`14-PECAS-POR-FRAMEWORK.md`](docs/padrao/14-PECAS-POR-FRAMEWORK.md) |
 | Conferir antes de entregar | [`15-VERIFICACAO.md`](docs/padrao/15-VERIFICACAO.md) |
-| Login, página pública, emblema no fundo, animações | [`16-MARCA-E-MOVIMENTO.md`](docs/padrao/16-MARCA-E-MOVIMENTO.md) |
+| Login, página pública, emblema no fundo, animações, selo "Feito com Trilho" | [`16-MARCA-E-MOVIMENTO.md`](docs/padrao/16-MARCA-E-MOVIMENTO.md) |
 
 ## As 20 leis do painel
 

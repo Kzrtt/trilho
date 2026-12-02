@@ -47,7 +47,8 @@ teste, e não dentro da tela.
 | `CountUp` | número que conta ao entrar na tela | 12 |
 | `BrandMark` | logo com a parte viva (anda; acelera no hover) | 16 |
 | `Emblem` | o desenho da metáfora do produto na entrada e na landing | 16 |
-| `PanelEmblem` | o emblema apagado no fundo da casca, movimento só em CSS | 16 |
+| `PanelEmblem` | o emblema no fundo da casca, pequeno no pé da coluna do menu, movimento só em CSS | 16 |
+| `TrilhoBadge` | selo "Feito com Trilho" no rodapé da casca e da página pública, nas cores do Trilho | 16 |
 | `useReveal` / `[data-revela]` | revela a seção uma vez ao entrar na tela | 16 |
 | `AuthFrame` | moldura das telas públicas em duas zonas | 16 |
 | `Landing` | a página pública | 16 |
