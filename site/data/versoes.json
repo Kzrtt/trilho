@@ -2,6 +2,31 @@
   "_como_usar": "Uma entrada por versão, a mais nova primeiro. Ao subir uma versão do Trilho: acrescente aqui (versao, data, titulo, resumo, mudancas, arquivos, commit), rode `python3 site/gerar.py` (atualiza os números do kit) e faça o commit junto com a mudança. A landing mostra esta lista na linha do tempo.",
   "versoes": [
     {
+      "versao": "1.5.0",
+      "data": "2026-12-03",
+      "titulo": "Modal inteiro rolável no celular",
+      "tipo": "comportamento",
+      "resumo": "Abaixo de 760px o modal de detalhe não tem mais parte fixa: ficha, abas e corpo rolam juntos e o conteúdo usa a tela toda.",
+      "mudancas": [
+        "Doc 04: tabela das partes e §8 dizem que cabeça e abas só ficam fixas no computador, com o CSS pronto para o celular.",
+        "Lei 16 e doc 11: no celular o modal rola inteiro, sem cabeça nem abas fixas.",
+        "Doc 04 §8: tabela ou lista dentro de uma seção do modal usa a linha de leitura, com respiro embaixo.",
+        "Verificação e skill /revisao-visual: rolar o modal em 390 e conferir o respiro das tabelas nas seções.",
+        "Manual refeito com a regra nova."
+      ],
+      "arquivos": [
+        "front/docs/padrao/04-MODAL-DE-DETALHE.md",
+        "front/docs/padrao/11-RESPONSIVO-E-ACESSIBILIDADE.md",
+        "front/docs/padrao/14-PECAS-POR-FRAMEWORK.md",
+        "front/docs/padrao/15-VERIFICACAO.md",
+        "front/AGENTS.md",
+        "front/.claude/skills/revisao-visual/SKILL.md",
+        "manual/build.py",
+        "manual/Manual-do-Trilho.pdf"
+      ],
+      "commit": ""
+    },
+    {
       "versao": "1.4.0",
       "data": "2026-12-01",
       "titulo": "Selo Feito com Trilho",

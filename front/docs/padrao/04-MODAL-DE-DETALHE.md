@@ -30,9 +30,10 @@ a ele.
 | Fundo | escurece a página (`rgba(30,30,28,.45)`); clicar fecha |
 | Caixa | largura máx. **1320px**, altura máx. `100vh - 32px`, raio 12px, `sombra-alta`; entra com `opacity` + `translateY(6px)` |
 | X | canto superior direito, 34×34 |
-| Cabeça | fixa; ficha + faixa de ações |
-| Abas | fixas, logo abaixo da cabeça; **quebram de linha**, nunca rolam |
-| Corpo | fundo `neutro-50`; **é a única parte que rola** |
+| Cabeça | fixa no computador; ficha + faixa de ações |
+| Abas | fixas no computador, logo abaixo da cabeça; **quebram de linha**, nunca rolam |
+| Corpo | fundo `neutro-50`; no computador **é a única parte que rola** |
+| Abaixo de 760px | **nada fica fixo**: a caixa inteira rola (cabeça, abas e corpo juntos), §8 |
 | Rodapé | **não existe** |
 
 ## 2. Ficha (o resumo)
@@ -64,7 +65,7 @@ como") ficam aqui, à direita das demais.
 - A aba ativa vai para a URL (`?aba=`). Abrir outro registro volta para "Dados".
 - Aba que o nível não pode ver **não aparece** (a permissão é a da lista relacionada).
 - **As abas não ficam dentro do corpo.** A peça do modal recebe as abas num lugar próprio (prop/slot
-  `tabs`) e as desenha entre a cabeça e o corpo; só o corpo rola. Abas passadas como filhas do corpo
+  `tabs`) e as desenha entre a cabeça e o corpo; no computador só o corpo rola. Abas passadas como filhas do corpo
   sobem junto com o conteúdo e a barra de rolagem aparece ao lado delas.
 - A faixa de abas não tem `overflow` (nem `auto`, nem `scroll`): com o `margin-bottom: -1px` das abas,
   qualquer `overflow` cria uma barra de rolagem de 1px dentro do modal. Quebre de linha (`flex-wrap`).
@@ -171,6 +172,25 @@ A caixa ocupa a tela com margem de 8px; a ficha empilha (botões descem para uma
 própria, em largura total); todo campo ocupa a linha inteira; as abas quebram em mais de
 uma linha; a tabela das abas vira cartões, e o registro expandido ocupa a largura do cartão,
 com um campo por linha.
+
+**No celular o modal não tem parte fixa.** Cabeça e abas fixas comem metade da tela e
+deixam o conteúdo numa faixa minúscula. Abaixo de 760px quem rola é a **caixa inteira**:
+ficha, ações, abas e corpo sobem juntos, e o conteúdo usa a altura toda.
+
+```css
+@media (max-width: 760px) {
+  .adm-det-caixa { display: block; max-height: calc(100dvh - 16px); overflow-x: hidden;
+                   overflow-y: auto; overscroll-behavior: contain; }
+  .adm-det-corpo { overflow: visible; min-height: 0; }
+}
+```
+
+O X rola junto com a ficha. Fundo e Esc continuam fechando. Mesmo assim, a faixa de abas
+segue sem `overflow` próprio.
+
+Bloco de largura total dentro de uma seção (tabela, lista, formulário) usa a peça de
+linha de leitura (`adm-leitura-linha`, com `padding-bottom` de 14px), e não um `div` solto.
+Sem ela, a tabela encosta na borda de baixo da seção.
 
 ## 9. Armadilhas
 

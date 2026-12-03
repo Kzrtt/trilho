@@ -46,7 +46,9 @@ relato final diz o que foi conferido.
 ### Celular e acessibilidade
 - [ ] 390×844: sem rolagem lateral, com e sem modal (varredura §4).
 - [ ] Tabela em cartões; abas e passos quebram de linha; gaveta pela esquerda.
-- [ ] Modal rolado até o fim: as abas continuam no lugar e nenhuma barra de rolagem nasce ao lado delas.
+- [ ] Modal rolado até o fim (1440): as abas continuam no lugar e nenhuma barra de rolagem nasce ao lado delas.
+- [ ] Modal em 390×844: rolando, a ficha e as abas sobem junto (a caixa inteira rola, nada fixo) e o conteúdo usa a tela toda.
+- [ ] Tabela ou lista dentro de uma seção do modal tem respiro embaixo (linha de leitura), sem encostar na borda.
 
 ### Marca e movimento (doc 16)
 - [ ] Entrada, página pública e duas telas do painel capturadas em 1440×900 e 390×844.

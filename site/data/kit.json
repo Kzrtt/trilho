@@ -1,5 +1,5 @@
 {
- "versao": "1.4.0",
+ "versao": "1.5.0",
  "leis": [
   {
    "n": 1,
@@ -79,7 +79,7 @@
   {
    "n": 16,
    "titulo": "No celular só rola na vertical",
-   "texto": "Tabela vira cartões, abas quebram de linha, menu vira gaveta pela esquerda. Rolagem lateral é defeito."
+   "texto": "Tabela vira cartões, abas quebram de linha, menu vira gaveta pela esquerda, e o modal rola inteiro, sem cabeça nem abas fixas. Rolagem lateral é defeito."
   },
   {
    "n": 17,
@@ -208,6 +208,6 @@
   "docs_padrao": 17,
   "docs_arquitetura": 11,
   "skills": 14,
-  "versoes": 6
+  "versoes": 7
  }
 }

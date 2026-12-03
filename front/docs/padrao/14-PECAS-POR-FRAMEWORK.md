@@ -26,7 +26,7 @@ teste, e não dentro da tela.
 | `AdmTable` (+ `AdmRow`, `AdmCell`) | tabela em cartão; vira cartões no celular; célula pelo vocabulário visual | 03 |
 | `AdmPaginator` | "Mostrar", "x-y de n", janela de páginas | 03 |
 | `Timeline` | etapas com contagem; clicável como filtro | 03, 07 |
-| `AdmDetailModal` | a caixa: ficha, ações, abas (prop `tabs`, fora da rolagem), corpo | 04 |
+| `AdmDetailModal` | a caixa: ficha, ações, abas (prop `tabs`, fora da rolagem no computador), corpo; abaixo de 760px a caixa inteira rola | 04 |
 | `AdmDetailSection` / `AdmDetailField` / `AdmValue` | seção de leitura e campo desenhado pelo vocabulário | 04 |
 | `AdmTabs` | abas que quebram de linha | 04 |
 | `AdmRelatedTable` | aba de relação: lista filtrada pelo registro aberto; a linha expande no lugar | 04 |

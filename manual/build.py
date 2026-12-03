@@ -204,7 +204,7 @@ add(f'''<section class="page-flow">
     ['Botões', 'A ação destrutiva em vermelho discreto e <b>Editar</b> como o único botão colorido.'],
     ['Faixa de ações', 'Todas as outras ações, sempre em cinza, qualquer que seja o assunto.'],
     ['Abas', 'A primeira é Dados; depois, uma para cada tipo de registro relacionado.'],
-    ['Corpo', 'Seções por tema, grade de 12 colunas. É a única parte que rola. O modal não tem rodapé.'],
+    ['Corpo', 'Seções por tema, grade de 12 colunas. No computador é a única parte que rola; no celular a caixa inteira rola, sem parte fixa. O modal não tem rodapé.'],
 ])}
 </section>''')
 add(f'''<section class="page-flow">

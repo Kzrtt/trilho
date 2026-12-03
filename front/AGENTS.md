@@ -84,7 +84,7 @@ Cada lei tem o motivo. Quando duas parecerem colidir, vale a de número menor.
     deixa o campo **vermelho com a mensagem embaixo** e **leva o foco ao primeiro campo
     inválido** (rolando até ele e abrindo a aba/etapa dele). Ver `05-FORMULARIO.md` §5.
 16. **No celular só rola na vertical.** Tabela vira cartões, abas quebram de linha, menu
-    vira gaveta pela esquerda. Rolagem lateral é defeito.
+    vira gaveta pela esquerda, e o modal rola inteiro, sem cabeça nem abas fixas. Rolagem lateral é defeito.
 17. **Foco visível, teclado, leitor de tela.** Modal com foco preso, Esc e retorno do
     foco; botão só de ícone com `title` e `aria-label`; contraste AA.
 18. **Token, nunca hex.** Toda cor, raio, sombra e fonte vem dos tokens `--adm-*`,

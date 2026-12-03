@@ -44,6 +44,7 @@ errado, já rolado para a tela (outra aba/etapa: a tela foi até ela).
 1. **ID cru** → esperado zero.
 2. **Texto cru** (`snake_case`, enum em inglês, `null`, `undefined`, data ISO) → zero.
 3. **Rolagem lateral** em 320/360/390/430, com a rede de segurança desligada → zero.
+   Em 390, role o modal aberto: ficha e abas sobem com o conteúdo, porque no celular nada fica fixo (doc 04 §8).
 
 Na primeira vez em cada projeto, prove cada detector fazendo-o falhar de propósito.
 

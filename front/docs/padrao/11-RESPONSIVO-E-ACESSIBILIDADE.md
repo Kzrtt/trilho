@@ -8,7 +8,7 @@ O painel é pensado para o computador (alvo 1366×768) e **funciona inteiro no c
 | --- | --- |
 | ≥ 900px | casca completa: topo + menu lateral fixo |
 | < 900px | menu vira **gaveta pela esquerda**; formulário em uma coluna; some o subtítulo do topo |
-| < 760px | modal ocupa a tela; ficha empilha; campos de leitura em uma coluna |
+| < 760px | modal ocupa a tela e **rola inteiro** (nada fixo: ficha e abas sobem com o conteúdo); ficha empilha; campos de leitura em uma coluna |
 | < 640px | **tabela vira cartões**; barra de ações empilha; paginação simplifica (‹ 3 de 12 ›) |
 
 ## 2. Só rolagem vertical (lei 16)
